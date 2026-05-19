@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Verifieringsportal — FK83</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Times New Roman',Times,serif;background:#e8e4d9;min-height:100vh;color:#1a1a1a}
+
+.site-header{background:#1c2a3a;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #9b2020;font-size:12px}
+.site-header h1{font-size:13px;font-weight:normal;letter-spacing:1.5px;text-transform:uppercase}
+.site-header p{font-size:10px;color:#8ab;margin-top:2px}
+.hdr-right{text-align:right;color:#8ab;font-family:'Courier New',monospace;font-size:11px}
+
+.wrap{max-width:780px;margin:24px auto;padding:0 16px}
+
+.card{background:#fff;border:1px solid #b8b0a0;box-shadow:3px 3px 8px rgba(0,0,0,.12);padding:28px 32px;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:1.5px;color:#1c2a3a;border-bottom:2px solid #1c2a3a;padding-bottom:9px;margin-bottom:5px}
+.card-ref{font-size:10px;color:#888;font-family:'Courier New',monospace;margin-bottom:18px}
+
+.prog-wrap{margin-bottom:14px}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:4px}
+.prog-track{background:#ddd;height:5px}
+.prog-bar{background:#1c2a3a;height:5px;transition:width .4s}
+
+.notice{background:#f8f5ee;border-left:3px solid #9b2020;padding:10px 14px;font-size:11px;color:#555;line-height:1.65;margin-bottom:18px}
+.notice strong{color:#9b2020}
+
+.q-label{font-size:14px;line-height:1.6;margin-bottom:8px;font-weight:bold}
+.q-sub{font-size:11px;color:#666;font-style:italic;margin-bottom:14px;line-height:1.5}
+
+input[type=text],input[type=number]{border:1px solid #aaa;padding:7px 10px;font-size:14px;font-family:'Courier New',monospace;width:100%;max-width:300px;display:block;margin-top:10px}
+
+.btn{display:inline-block;background:#1c2a3a;color:#fff;border:none;padding:9px 22px;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:18px;font-family:inherit}
+.btn:hover{background:#253749}
+.btn-red{background:#9b2020;padding:11px 36px;font-size:13px}
+.btn-red:hover{background:#b02222}
+
+.err{color:#9b2020;font-size:12px;margin-top:8px;display:none;line-height:1.5}
+
+canvas{border:1px solid #aaa;display:block;margin:8px 0 4px}
+.cap-hint{font-size:10px;color:#555;cursor:pointer;text-decoration:underline;margin-bottom:8px;display:inline-block}
+
+.grid{display:grid;grid-template-columns:repeat(3,88px);gap:3px;margin:10px 0}
+.cell{width:88px;height:88px;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;background:#fff;user-select:none;transition:background .1s,border-color .1s}
+.cell:hover{background:#f4f4f4}
+.cell.on{border-color:#1c2a3a;background:#dce3ec}
+
+.seq{font-size:22px;letter-spacing:10px;margin:14px 0;text-align:center;background:#f8f5ee;padding:14px;border:1px solid #ddd;font-family:'Courier New',monospace}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:10px 0}
+.opt{border:2px solid #ccc;padding:10px 6px;cursor:pointer;text-align:center;transition:all .1s}
+.opt:hover{border-color:#1c2a3a;background:#f0f0f0}
+.opt.on{border-color:#1c2a3a;background:#dce3ec}
+.opt-lbl{font-size:10px;color:#888;margin-bottom:4px}
+.opt-val{font-size:22px;font-family:'Courier New',monospace;font-weight:bold}
+
+input[type=range]{width:100%;margin:8px 0;cursor:pointer}
+.sld-target{font-size:12px;color:#666;margin-bottom:4px}
+.sld-val{font-size:24px;font-family:'Courier New',monospace;color:#1c2a3a;text-align:center;margin:4px 0}
+.sld-pos{font-size:11px;color:#999;text-align:center}
+
+.trans-wrap{text-align:center;padding:32px 0}
+.trans-icon{font-size:52px;color:#2a7a2a}
+.trans-msg{font-size:14px;color:#444;margin-top:10px}
+.trans-ref{font-size:10px;color:#aaa;font-family:monospace;margin-top:6px}
+
+.loading-wrap{text-align:center;padding:40px 0}
+.spinner{font-size:36px;animation:spin 1.5s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-msg{font-size:13px;color:#555;margin-top:16px;min-height:22px;font-style:italic}
+.load-sub{font-size:10px;color:#aaa;margin-top:8px}
+
+.stamp-wrap{text-align:center;padding:22px 0}
+.stamp{display:inline-block;border:5px double #9b2020;color:#9b2020;font-size:26px;font-weight:bold;letter-spacing:3px;padding:12px 24px;transform:rotate(-9deg);opacity:.88;text-transform:uppercase;line-height:1.3}
+.stamp-ok{border-color:#1a6e1a;color:#1a6e1a}
+
+.official-logo{text-align:center;padding:18px 0 14px}
+.logo-seal{font-size:44px;margin-bottom:6px}
+.logo-main{font-size:26px;font-weight:bold;letter-spacing:4px;color:#1c2a3a}
+.logo-sub{font-size:10px;color:#999;letter-spacing:2px;margin-top:3px}
+
+.rule{border:none;border-top:1px solid #ddd;margin:16px 0}
+.body-text{font-size:13px;line-height:1.8;margin-bottom:14px}
+.footnote{font-size:10px;color:#aaa;border-top:1px solid #eee;padding-top:10px;margin-top:18px;line-height:1.6}
+.timer{font-family:'Courier New',monospace;font-size:11px;color:#9b2020}
+.hidden{display:none}
+
+.site-footer{text-align:center;font-size:10px;color:#aaa;padding:12px;margin-top:4px;font-family:'Courier New',monospace}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div>
+    <h1>Digital Verifieringsportal — Behörighetsprövning</h1>
+    <p>Lundakarnevalens Utredningsenhet för Kaffe o Kaka &nbsp;|&nbsp; Tält 20, Lundagård, 222 22 Lund</p>
+  </div>
+  <div class="hdr-right">
+    <div>KVFK-Portal v2.3.1</div>
+    <div id="clock">—</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- WELCOME -->
+<div id="s-welcome" class="card">
+  <div class="card-title">Behörighetsprövningsportal</div>
+  <div class="card-ref">Ärendetyp: FK83 &nbsp;|&nbsp; Ref: LK/KOK/2026/DV-001 &nbsp;|&nbsp; Klassificering: Allmän handling</div>
+  <div class="official-logo">
+    <div class="logo-seal">⚖️</div>
+    <div class="logo-main">KAFFE O KAKA</div>
+    <div class="logo-sub">UTREDNINGSENHETEN &nbsp;•&nbsp; LUNDAGÅRD &nbsp;•&nbsp; LUND</div>
+  </div>
+  <hr class="rule">
+  <p class="body-text">
+    För att bli behörig för erhållande av kaffe o kaka måste det uteslutas att ni är en dator,
+    artificiell intelligens eller robot. Ni måste därför genomföra dessa <strong>enkla uppgifter</strong>
+    i syfte att intyga er mänsklighet inför den fortsatta handläggningen av ärende FK83.
+  </p>
+  <p class="body-text">
+    Verifieringsprocessen omfattar <strong>sex (6) obligatoriska moment</strong>.
+    Samtliga moment måste genomföras i enlighet med gällande riktlinjer för digital behörighetsprövning.
+    Vid felaktig bedömning hänvisas ärendet till Handläggningsenheten i Eslöv,
+    vid vilken testerna genomförs på nytt under handledning av behörig tjänsteperson.
+    Uppskattad tidsåtgång: 10–45 minuter.
+  </p>
+  <div class="notice">
+    <strong>§ 3 kap. 7 KKF — Obligatorisk information:</strong> Denna portal utgör ett digitalt verifieringsinstrument
+    för prövning av behörighet inom ramen för FK83-ansökan. Eventuella synpunkter på portalsystemet noteras och
+    vidarebefordras till Processutvecklingsgruppen, vars handläggningstid för synpunkter uppgår till 14–18 veckor.
+  </div>
+  <button class="btn btn-red" onclick="startApp()">Påbörja verifieringsprocess</button>
+  <div class="footnote">
+    * Observera att påbörjad verifieringsprocess ej kan avbrytas utan att ärendet registreras som oavslutat.
+    Oavslutade ärenden hänvisas till Kompletteringsenheten. Systemet är operativt dygnet runt med undantag
+    för planerade underhållsperioder (se bilaga 4C).
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="s-loading" class="card hidden">
+  <div class="card-title">Systeminitiering pågår</div>
+  <div class="card-ref">FK83 · Startar verifieringssession · Vänligen vänta</div>
+  <div class="loading-wrap">
+    <div class="spinner">⚙️</div>
+    <div class="load-msg" id="load-msg">Initierar behörighetskontrollsystem...</div>
+    <div class="load-sub">Avbryt ej processen. Avbruten initiering registreras som ogiltig ansökan.</div>
+  </div>
+</div>
+
+<!-- QUESTION -->
+<div id="s-question" class="hidden">
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span id="prog-label">Moment 1 av 6</span>
+      <span class="timer" id="timer-display"></span>
+    </div>
+    <div class="prog-track"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title" id="q-title"></div>
+    <div class="card-ref" id="q-ref"></div>
+    <div class="notice" id="q-jargon"></div>
+    <div class="q-label" id="q-text"></div>
+    <div class="q-sub" id="q-sub"></div>
+    <div id="q-content"></div>
+    <div class="err" id="q-err">Felaktig inmatning registrerad. Ärendet kräver komplettering av detta moment.</div>
+    <button class="btn" onclick="submitAnswer()">Bekräfta och fortsätt &rarr;</button>
+  </div>
+  <div class="footnote" style="background:#fff;padding:12px;border:1px solid #ddd">
+    Vid tekniska problem med verifieringsportalen hänvisas till Systemförvaltningsenheten (SFE).
+    Tekniska problem utgör ej grund för undantag från verifieringskravet.
+  </div>
+</div>
+
+<!-- TRANSITION -->
+<div id="s-transition" class="card hidden">
+  <div class="trans-wrap">
+    <div class="trans-icon">✓</div>
+    <div class="trans-msg" id="trans-msg">Moment godkänt. Ärendet behandlas vidare.</div>
+    <div class="trans-ref" id="trans-ref"></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="s-result" class="card hidden">
+  <div class="card-title">Verifieringsutlåtande — Digital behörighetsprövning</div>
+  <div class="card-ref">FK83 &nbsp;|&nbsp; Ref: LK/KOK/2026/DV &nbsp;|&nbsp; Beslutsdatum: <span id="res-date"></span></div>
+  <div class="stamp-wrap">
+    <div class="stamp stamp-ok">Verifiering<br>godkänd</div>
+  </div>
+  <div class="notice">
+    Verifieringsprocessen har slutförts. Det konstateras att genomförda verifieringsmoment uppfyller
+    ställda krav för digital behörighetsprövning inom ramen för FK83-ärendet.
+    Ärendet är redo för vidare handläggning vid behörig tjänsteperson.
+  </div>
+  <p class="body-text">
+    Den digitala behörighetsprövningen har genomförts med godkänt resultat.
+    <strong>Ni är härmed behörig att inlämna ärendet FK83 för manuell slutgranskning.</strong>
+    Inlämning sker till Handläggare A vid disken.
+  </p>
+  <p class="body-text">
+    Observera att det digitala verifieringsutlåtandet utgör ett nödvändigt men ej tillräckligt
+    underlag för slutgiltigt beslut. Slutgiltigt beslut fattas av behörig handläggare.
+  </p>
+  <div class="footnote">
+    Beslutsnummer: <span id="res-ref"></span> &nbsp;|&nbsp;
+    Handläggare: Systemet &nbsp;|&nbsp;
+    Instans: Digital Verifieringsportal, Tält 20, Lundagård<br><br>
+    Ärendet vidarebefordras för manuell slutgranskning.
+  </div>
+  <button class="btn btn-red" onclick="resetApp()" style="margin-top:16px">Ny verifieringsprocess</button>
+</div>
+
+</div><!-- /wrap -->
+
+<div class="site-footer">FK83 © 2026 Lundakarnevalens Utredningsenhet för Kaffe o Kaka &nbsp;|&nbsp; Tält 20, Lundagård</div>
+
+<script>
+// ── STATE ────────────────────────────────────────────────────────────────────
+let qIndex = 0;
+let cap1Text = '', cap2Text = '';
+let selectedCells = new Set();
+let patSel = null;
+let timerSec = 0, timerTick = null;
+const SLIDER_TARGET = 73.7;
+const SLIDER_TOL = 1.2;
+
+// ── QUESTIONS ────────────────────────────────────────────────────────────────
+const Qs = [
+  {
+    title:'Moment 1: Visuellt verifieringstest — Teckenigenkänning (typ A)',
+    ref:'FK83/M1 · Primär maskinexkludering · §4.2 Verifieringsförordningen (2026:83)',
+    jargon:'I enlighet med §4.2 i Verifieringsförordningen krävs att sökande genomför visuell ' +
+           'teckenigenkänning för uteslutande av automatiserade processer. Portalen registrerar ' +
+           'samtliga inmatningsförsök. Vid mer än ett (1) felaktigt försök initieras ett ' +
+           'granskningsärende hos Övervakningsenheten (ÖE). Observera att rutan ej är felfri.',
+    q:'Ange de tecken som visas i bilden nedan. Texten är avsiktligen utformad för att ' +
+      'säkerställa att sökanden är en människa och inte en automatiserad process.',
+    sub:'OBS: Gemener och versaler särskiljs ej i detta moment. Bindestreck och diakritiska tecken ' +
+        'ska utelämnas om de ej uttryckligen visas i bilden.',
+    type:'captcha1'
+  },
+  {
+    title:'Moment 2: Bildklassificering — Semantisk verifiering (typ B)',
+    ref:'FK83/M2 · Kognitiv bildanalys · Klassificeringshandboken (KH2024) del 3, bilaga 7–12',
+    jargon:'Bildklassificering utgör ett centralt moment i behörighetsprövningen. Felaktig ' +
+           'klassificering indikerar förekomst av automatiserade svarsmönster eller bristande ' +
+           'kognitiv förmåga. Bilder med tvetydig klassificering bedöms utifrån primär funktion ' +
+           'såsom fastställt i Klassificeringshandboken (KH2024), del 3, bilaga 7–12. ' +
+           'Oklarheter noteras ej.',
+    q:'Välj samtliga rutor som innehåller ett landgående, motordrivet fordon med fler än ' +
+      'två (2) hjul som ej klassificeras som luftfartyg, sjöfarkost eller utländskt militärfordon.',
+    sub:'Klicka på rutor för att markera/avmarkera. Samtliga korrekta rutor måste väljas — ' +
+        'varken fler eller färre. Felaktigt markerade rutor räknas som felaktiga inmatningar.',
+    type:'grid'
+  },
+  {
+    title:'Moment 3: Sekvensanalys — Kognitiv mönsterigenkänning (typ C)',
+    ref:'FK83/M3 · IQ-mätning · Europeisk Verifieringsstandard EVS-2019 · Matrisvariabel klass Σ',
+    jargon:'Mönsterigenkänning utgör ett standardiserat moment för bedömning av kognitiv förmåga ' +
+           'i enlighet med EVS-2019. Svarsalternativen presenteras i enlighet med Randomiserad ' +
+           'Presentationsordning (RPO), vars tillämpning regleras av Bilaga 3F till FK83-förordningen. ' +
+           'Sökanden uppmanas att ej övertolka uppgiftens enkla karaktär.',
+    q:'Vilken siffra saknas i nedanstående sekvens? Välj korrekt alternativ.',
+    sub:'Välj ett (1) alternativ. Sekvensen följer ett logiskt mönster fastställt av ' +
+        'Mönsterutredningskommittén (MUK). Mer än ett (1) val registreras som felaktigt.',
+    type:'pattern'
+  },
+  {
+    title:'Moment 4: Fördjupat verifieringstest — Teckenigenkänning (typ A+)',
+    ref:'FK83/M4 · Sekundär maskinexkludering · §4.7 Verifieringsförordningen (2026:83)',
+    jargon:'Fördjupad teckenigenkänning tillämpas som kompletterande verifieringsmoment i enlighet ' +
+           'med §4.7. Det konstateras att Moment 1 och Moment 4 är att anses som separata och ' +
+           'oberoende moment. Godkänt resultat i Moment 1 medför ej dispens från Moment 4. ' +
+           'Samtliga moment värderas självständigt i enlighet med Bilaga 2A.',
+    q:'Ange de tecken som visas i bilden nedan.',
+    sub:'OBS: Gemener och versaler särskiljs ej i detta moment. Bindestreck och diakritiska tecken ' +
+        'ska utelämnas om de ej uttryckligen visas i bilden.',
+    type:'captcha2'
+  },
+  {
+    title:'Moment 5: Precisionsverifiering — Motorisk exakthetsmätning (subtyp Σ)',
+    ref:'FK83/M5 · Motorisk kapacitetsmätning · §9.1 FK83-förordningen',
+    jargon:'Motorisk precisionsverifiering syftar till att utesluta att ansökan inlämnas av ' +
+           'robotiserade system med exakta servodon. Reglaget måste placeras vid exakt angivet ' +
+           'värde. Avvikelser registreras i ärendeloggen (ÄL-FK83) och kan komma att leda till ' +
+           'återremittering. Tangentbordsstyrning av reglaget är ej tillåten (§9.1).',
+    q:'Dra reglaget till exakt position <strong>73.7</strong> av 100 för att bekräfta att ' +
+      'ni är en människa med normala motoriska begränsningar.',
+    sub:'Reglaget manövreras uteslutande med pekdon eller liknande inmatningsenhet.',
+    type:'slider'
+  },
+  {
+    title:'Moment 6: Logisk inferens — Ämbetsmannamässig kompetens',
+    ref:'FK83/M6 · Avancerad regelanpassad slutledning · HF 2024:12 §6 kap. 3',
+    jargon:'Det avslutande momentet prövar sökandes förmåga att tillämpa regelverk i enlighet med ' +
+           'Handläggningsförordningens (HF 2024:12) krav på ämbetsmannamässig kompetens. ' +
+           'Felformaterade svar registreras som felaktiga oavsett om det materiella svaret är ' +
+           'korrekt.',
+    q:'Låt X vara det minsta primtalet som är strikt större än trettiotvå (32). ' +
+      'Låt Y vara antalet vokaler i det svenska substantivet "KAFFE". ' +
+      'Beräkna (X&nbsp;mod&nbsp;Y)&nbsp;+&nbsp;⌊√Y⌋ och ange svaret med bokstavering på svenska.',
+    sub:'Svaret anges uteslutande med svenska gemener. Siffror, bindestreck, versaler eller ' +
+        'andra tecken accepteras ej. Korrekt format: t.ex. "fyrtiotre" — ej "43" eller "Fyrtiotre".',
+    type:'logic'
+  }
+];
+
+// ── GRID ─────────────────────────────────────────────────────────────────────
+// [emoji, isCorrect]
+const GRID = [
+  ['✈️',false], // luftfartyg
+  ['🚗',true],  // bil ✓
+  ['🚲',false], // cykel, ej motordrivet
+  ['🚌',true],  // buss ✓
+  ['🛶',false], // sjöfarkost
+  ['🚀',false], // raket
+  ['🛻',true],  // pickup ✓
+  ['🚂',true],  // tåg ✓
+  ['🛵',false], // moped, 2 hjul
+];
+
+// ── CAPTCHA ──────────────────────────────────────────────────────────────────
+function makeCap(len, upperOnly) {
+  const pool = upperOnly
+    ? 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+    : 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  return Array.from({length:len}, () => pool[Math.floor(Math.random()*pool.length)]).join('');
+}
+
+function paintCap(id, text) {
+  const c = document.getElementById(id);
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  ctx.fillStyle = '#ece8de';
+  ctx.fillRect(0,0,W,H);
+
+  for (let i=0;i<500;i++) {
+    ctx.fillStyle = `rgba(${80+Math.random()*80},${80+Math.random()*80},${80+Math.random()*80},.3)`;
+    ctx.fillRect(Math.random()*W, Math.random()*H, 1.5, 1.5);
+  }
+  for (let i=0;i<8;i++) {
+    ctx.beginPath();
+    ctx.strokeStyle=`rgba(${Math.random()*120+40},${Math.random()*120+40},${Math.random()*120+40},.5)`;
+    ctx.lineWidth=.8+Math.random()*1.5;
+    ctx.moveTo(Math.random()*W, Math.random()*H);
+    ctx.bezierCurveTo(Math.random()*W,Math.random()*H,Math.random()*W,Math.random()*H,Math.random()*W,Math.random()*H);
+    ctx.stroke();
+  }
+
+  const spacing = (W-30)/text.length;
+  const fams=['Arial','Georgia','Verdana','"Courier New"'];
+  const szs=[26,30,28,32];
+  for (let i=0;i<text.length;i++) {
+    ctx.save();
+    const cx=15+i*spacing+spacing*.5, cy=H*.5+(Math.random()-.5)*16;
+    ctx.translate(cx,cy);
+    ctx.rotate((Math.random()-.5)*.7);
+    ctx.scale(.85+Math.random()*.35, .85+Math.random()*.35);
+    ctx.font=`bold ${szs[i%szs.length]}px ${fams[Math.floor(Math.random()*fams.length)]}`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.globalAlpha=.7+Math.random()*.3;
+    ctx.fillStyle=`rgb(${Math.floor(Math.random()*60)},${Math.floor(Math.random()*60)},${Math.floor(60+Math.random()*100)})`;
+    ctx.fillText(text[i],0,0);
+    ctx.restore();
+  }
+  for (let i=0;i<4;i++) {
+    ctx.beginPath();
+    ctx.strokeStyle=`rgba(${Math.random()*180},${Math.random()*180},${Math.random()*180},.18)`;
+    ctx.lineWidth=1.5;
+    ctx.moveTo(0,Math.random()*H); ctx.lineTo(W,Math.random()*H);
+    ctx.stroke();
+  }
+}
+
+// ── RENDER ───────────────────────────────────────────────────────────────────
+function renderQ(i) {
+  const q = Qs[i];
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-ref').textContent = q.ref;
+  document.getElementById('q-jargon').textContent = q.jargon;
+  document.getElementById('q-text').innerHTML = q.q;
+  document.getElementById('q-sub').textContent = q.sub;
+  document.getElementById('q-err').style.display = 'none';
+  const content = document.getElementById('q-content');
+  content.innerHTML = '';
+
+  if (q.type==='captcha1') {
+    cap1Text = makeCap(5, true);
+    content.innerHTML=`<canvas id="cap1" width="360" height="80"></canvas>
+      <span class="cap-hint" onclick="refreshCap1()">↻ Ny bild (registreras i ärendeloggen)</span><br>
+      <input type="text" id="cap1in" placeholder="Ange tecken" maxlength="5" autocomplete="off" spellcheck="false">`;
+    setTimeout(()=>paintCap('cap1',cap1Text),30);
+  }
+  else if (q.type==='captcha2') {
+    cap2Text = makeCap(6, false);
+    content.innerHTML=`<canvas id="cap2" width="420" height="82"></canvas>
+      <span class="cap-hint" onclick="refreshCap2()">↻ Ny bild (registreras i ärendeloggen)</span><br>
+      <input type="text" id="cap2in" placeholder="Ange tecken" maxlength="6" autocomplete="off" spellcheck="false">`;
+    setTimeout(()=>paintCap('cap2',cap2Text),30);
+  }
+  else if (q.type==='grid') {
+    selectedCells = new Set();
+    let h='<div class="grid">';
+    GRID.forEach(([em],i)=>{ h+=`<div class="cell" id="cell${i}" onclick="toggleCell(${i})">${em}</div>`; });
+    h+='</div>';
+    content.innerHTML=h;
+  }
+  else if (q.type==='pattern') {
+    patSel=null;
+    content.innerHTML=`
+      <div class="seq">2 &nbsp; 6 &nbsp; 12 &nbsp; 20 &nbsp; 30 &nbsp; <b>?</b></div>
+      <div class="opts">
+        <div class="opt" id="opt36" onclick="selPat('36')"><div class="opt-lbl">Alternativ A</div><div class="opt-val">36</div></div>
+        <div class="opt" id="opt40" onclick="selPat('40')"><div class="opt-lbl">Alternativ B</div><div class="opt-val">40</div></div>
+        <div class="opt" id="opt42" onclick="selPat('42')"><div class="opt-lbl">Alternativ C</div><div class="opt-val">42</div></div>
+        <div class="opt" id="opt44" onclick="selPat('44')"><div class="opt-lbl">Alternativ D</div><div class="opt-val">44</div></div>
+      </div>`;
+  }
+  else if (q.type==='slider') {
+    content.innerHTML=`
+      <div class="sld-target">Målposition: <strong>73.7</strong> av 100</div>
+      <div class="sld-val" id="sval">50.0</div>
+      <input type="range" id="sld" min="0" max="100" step="0.1" value="50" oninput="updSld(this.value)">
+      <div class="sld-pos">Nuvarande position: <span id="spos">50.0</span> / 100</div>`;
+  }
+  else if (q.type==='logic') {
+    content.innerHTML=`
+      <input type="text" id="login" placeholder="Ange svar med bokstavering" autocomplete="off" spellcheck="false" style="max-width:360px">
+      <div style="font-size:10px;color:#999;margin-top:6px">
+        Exempel på korrekt format: "fyrtiotre" — ej "43", ej "Fyrtiotre"
+      </div>`;
+  }
+
+  const pct=(i/Qs.length)*100;
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=`Moment ${i+1} av ${Qs.length}`;
+}
+
+// ── INTERACTION ───────────────────────────────────────────────────────────────
+function toggleCell(i) {
+  if (selectedCells.has(i)) selectedCells.delete(i); else selectedCells.add(i);
+  document.getElementById('cell'+i).classList.toggle('on');
+}
+function selPat(v) {
+  document.querySelectorAll('.opt').forEach(e=>e.classList.remove('on'));
+  document.getElementById('opt'+v).classList.add('on');
+  patSel=v;
+}
+function updSld(v) {
+  const val=parseFloat(v).toFixed(1);
+  document.getElementById('sval').textContent=val;
+  document.getElementById('spos').textContent=val;
+}
+function refreshCap1() { cap1Text=makeCap(5,true); paintCap('cap1',cap1Text); document.getElementById('cap1in').value=''; }
+function refreshCap2() { cap2Text=makeCap(6,false); paintCap('cap2',cap2Text); document.getElementById('cap2in').value=''; }
+
+// ── VALIDATE ──────────────────────────────────────────────────────────────────
+function validate() {
+  const t=Qs[qIndex].type;
+  if (t==='captcha1') {
+    return document.getElementById('cap1in').value.toUpperCase()===cap1Text.toUpperCase();
+  }
+  if (t==='captcha2') {
+    return document.getElementById('cap2in').value.toUpperCase()===cap2Text.toUpperCase();
+  }
+  if (t==='grid') {
+    const correct=new Set(GRID.map(([,ok],i)=>ok?i:-1).filter(i=>i>=0));
+    if (selectedCells.size!==correct.size) return false;
+    for (const i of correct) if (!selectedCells.has(i)) return false;
+    return true;
+  }
+  if (t==='pattern') return patSel==='42';
+  if (t==='slider') {
+    const v=parseFloat(document.getElementById('sld').value);
+    return Math.abs(v-SLIDER_TARGET)<=SLIDER_TOL;
+  }
+  if (t==='logic') {
+    const v=document.getElementById('login').value.trim().toLowerCase().replace(/\s+/g,'');
+    return v==='två'||v==='tva'||v==='två';
+  }
+  return false;
+}
+
+// ── LOADING MESSAGES ──────────────────────────────────────────────────────────
+const LOAD_MSGS = [
+  'Initierar behörighetskontrollsystem...',
+  'Validerar valideringsprocessen...',
+  'Beräknar beräkningskapacitet...',
+  'Synkroniserar med Handläggningsenheten i Eslöv...',
+  'Kontrollerar ärendenummerserveringstjänst...',
+  'Verifierar verifieringsverifieraren...',
+  'Laddar formulär FK83 (subtyp Σ-A+)...',
+  'Systemet fungerar alltid. Initiering slutförd.',
+];
+let loadIdx=0, loadTimer=null;
+
+function runLoading(callback) {
+  loadIdx=0;
+  show('s-loading');
+  clearInterval(loadTimer);
+  loadTimer=setInterval(()=>{
+    if (loadIdx<LOAD_MSGS.length) {
+      document.getElementById('load-msg').textContent=LOAD_MSGS[loadIdx++];
+    } else {
+      clearInterval(loadTimer);
+      setTimeout(callback,400);
+    }
+  },420);
+}
+
+// ── FLOW ─────────────────────────────────────────────────────────────────────
+function startApp() {
+  runLoading(()=>{
+    qIndex=0;
+    show('s-question');
+    renderQ(0);
+    startTimer();
+  });
+}
+
+function submitAnswer() {
+  if (!validate()) {
+    document.getElementById('q-err').style.display='block';
+    return;
+  }
+  document.getElementById('q-err').style.display='none';
+  show('s-transition');
+  document.getElementById('trans-msg').textContent=`Moment ${qIndex+1} godkänt. Ärendet behandlas vidare.`;
+  document.getElementById('trans-ref').textContent='Verifieringskod: FK83-M'+(qIndex+1)+'-'+Math.random().toString(36).substr(2,8).toUpperCase();
+
+  setTimeout(()=>{
+    qIndex++;
+    if (qIndex>=Qs.length) showResult();
+    else { show('s-question'); renderQ(qIndex); }
+  }, 1600);
+}
+
+function showResult() {
+  clearInterval(timerTick);
+  show('s-result');
+  const d=new Date();
+  document.getElementById('res-date').textContent=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  document.getElementById('res-ref').textContent='FK83-'+Math.floor(10000+Math.random()*90000)+'/'+d.getFullYear();
+}
+
+function resetApp() {
+  clearInterval(timerTick); clearInterval(loadTimer);
+  timerSec=0;
+  document.getElementById('timer-display').textContent='';
+  show('s-welcome');
+}
+
+function show(id) {
+  ['s-welcome','s-loading','s-question','s-transition','s-result'].forEach(s=>{
+    document.getElementById(s).classList.toggle('hidden',s!==id);
+  });
+}
+
+// ── TIMER / CLOCK ─────────────────────────────────────────────────────────────
+function pad(n){return String(n).padStart(2,'0')}
+
+function startTimer() {
+  timerSec=0; clearInterval(timerTick);
+  timerTick=setInterval(()=>{
+    timerSec++;
+    const m=Math.floor(timerSec/60),s=timerSec%60;
+    document.getElementById('timer-display').textContent=`Tid: ${pad(m)}:${pad(s)}`;
+  },1000);
+}
+
+function tickClock() {
+  const n=new Date();
+  document.getElementById('clock').textContent=n.toLocaleDateString('sv-SE')+' '+n.toLocaleTimeString('sv-SE');
+}
+setInterval(tickClock,1000);
+tickClock();
+</script>
+</body>
+</html>

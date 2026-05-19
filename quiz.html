@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kunskapsprov — Kaffe och Kaka FK83</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Times New Roman',Times,serif;background:#e8e4d9;min-height:100vh;color:#1a1a1a}
+
+.site-header{background:#1c2a3a;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #9b2020;font-size:12px}
+.site-header h1{font-size:13px;font-weight:normal;letter-spacing:1.5px;text-transform:uppercase}
+.site-header p{font-size:10px;color:#8ab;margin-top:2px}
+.hdr-right{text-align:right;color:#8ab;font-family:'Courier New',monospace;font-size:11px}
+
+.wrap{max-width:780px;margin:24px auto;padding:0 16px}
+
+.card{background:#fff;border:1px solid #b8b0a0;box-shadow:3px 3px 8px rgba(0,0,0,.12);padding:28px 32px;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:1.5px;color:#1c2a3a;border-bottom:2px solid #1c2a3a;padding-bottom:9px;margin-bottom:5px}
+.card-ref{font-size:10px;color:#888;font-family:'Courier New',monospace;margin-bottom:18px}
+
+.prog-wrap{margin-bottom:14px}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:4px}
+.prog-track{background:#ddd;height:5px}
+.prog-bar{background:#1c2a3a;height:5px;transition:width .4s}
+
+.notice{background:#f8f5ee;border-left:3px solid #9b2020;padding:10px 14px;font-size:11px;color:#555;line-height:1.65;margin-bottom:18px}
+.notice strong{color:#9b2020}
+.notice-warn{background:#fef5f0;border-left-color:#c05000}
+.notice-warn strong{color:#c05000}
+.notice-ok{background:#f0f8f0;border-left-color:#1a6e1a}
+.notice-ok strong{color:#1a6e1a}
+
+.q-label{font-size:14px;line-height:1.6;margin-bottom:6px;font-weight:bold}
+.q-format{font-size:11px;color:#9b2020;font-style:italic;margin-bottom:10px}
+.q-sub{font-size:11px;color:#666;font-style:italic;margin-bottom:14px;line-height:1.5}
+.q-divider{border:none;border-top:1px solid #e0ddd5;margin:22px 0}
+
+textarea{border:1px solid #aaa;padding:8px 10px;font-size:13px;font-family:'Times New Roman',serif;width:100%;max-width:560px;display:block;margin-top:8px;resize:vertical;min-height:70px;line-height:1.5}
+textarea:focus{outline:1px solid #1c2a3a}
+
+input[type=text]{border:1px solid #aaa;padding:7px 10px;font-size:13px;font-family:'Courier New',monospace;width:100%;max-width:300px;display:block;margin-top:8px}
+
+.btn{display:inline-block;background:#1c2a3a;color:#fff;border:none;padding:9px 22px;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:18px;font-family:inherit}
+.btn:hover{background:#253749}
+.btn-red{background:#9b2020;padding:11px 36px;font-size:13px}
+.btn-red:hover{background:#b02222}
+.btn:disabled{background:#999;cursor:not-allowed}
+
+.err{color:#9b2020;font-size:12px;margin-top:8px;display:none;line-height:1.5}
+
+.opt-list{list-style:none;margin:10px 0}
+.opt-list li{margin:0;border-bottom:1px solid #f0ede5}
+.opt-list li:last-child{border-bottom:none}
+.opt-list label{display:flex;align-items:flex-start;gap:10px;padding:8px 6px;font-size:13px;line-height:1.5;cursor:pointer}
+.opt-list label:hover{background:#f8f5ee}
+.opt-list input[type=radio],.opt-list input[type=checkbox]{margin-top:3px;flex-shrink:0;accent-color:#1c2a3a;width:15px;height:15px}
+.opt-code{font-family:'Courier New',monospace;font-size:11px;color:#888;min-width:26px}
+
+.write-in{margin-top:6px;margin-left:26px;display:none}
+.write-in input{max-width:360px;font-size:13px;padding:5px 8px}
+
+.sel-counter{font-size:11px;color:#888;margin-top:6px;font-family:'Courier New',monospace}
+.sel-counter.ok{color:#1a6e1a}
+.sel-counter.over{color:#9b2020}
+
+.stamp-wrap{text-align:center;padding:22px 0}
+.stamp{display:inline-block;border:5px double #9b2020;color:#9b2020;font-size:26px;font-weight:bold;letter-spacing:3px;padding:12px 24px;transform:rotate(-9deg);opacity:.88;text-transform:uppercase;line-height:1.3}
+
+.rule{border:none;border-top:1px solid #ddd;margin:16px 0}
+.body-text{font-size:13px;line-height:1.8;margin-bottom:14px}
+.footnote{font-size:10px;color:#aaa;border-top:1px solid #eee;padding-top:10px;margin-top:18px;line-height:1.6}
+.timer{font-family:'Courier New',monospace;font-size:11px;color:#9b2020}
+.hidden{display:none}
+
+.site-footer{text-align:center;font-size:10px;color:#aaa;padding:12px;margin-top:4px;font-family:'Courier New',monospace}
+
+.official-logo{text-align:center;padding:14px 0 10px}
+.logo-seal{font-size:44px;margin-bottom:6px}
+.logo-main{font-size:24px;font-weight:bold;letter-spacing:4px;color:#1c2a3a}
+.logo-sub{font-size:10px;color:#999;letter-spacing:2px;margin-top:3px}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div>
+    <h1>Kunskapsprov i Kaffe och Kaka — FK83</h1>
+    <p>Lundakarnevalens Utredningsenhet för Kaffe o Kaka &nbsp;|&nbsp; Tält 20, Lundagård, 222 22 Lund</p>
+  </div>
+  <div class="hdr-right">
+    <div>ECKKSA-certifierat prov · v1.0</div>
+    <div id="clock">—</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════ INTRO ═══════════ -->
+<div id="s-intro" class="card">
+  <div class="card-title">Kunskapsprov i Kaffe och Kaka</div>
+  <div class="card-ref">Ärendetyp: FK83-KP &nbsp;|&nbsp; Ref: LK/KOK/2026/KP-001 &nbsp;|&nbsp; ECKKSA-certifierat</div>
+  <div class="official-logo">
+    <div class="logo-seal">📋</div>
+    <div class="logo-main">KAFFE O KAKA</div>
+    <div class="logo-sub">KUNSKAPSPROV &nbsp;•&nbsp; UTREDNINGSENHETEN &nbsp;•&nbsp; LUNDAGÅRD</div>
+  </div>
+  <hr class="rule">
+  <p class="body-text">
+    För att säkerställa dina grundförutsättningar för mottagande av kaffe och kaka ska du genomföra
+    detta kunskapsprov. Detta sker i enlighet med ECKKSAs (European Carneval Kaffe o Kaka Societies
+    Association) riktlinjer om hur din förmåga att på ett säkert och informerat sätt samtycka till
+    och ta del av det som eventuellt kan erbjudas dig ska utvärderas.
+  </p>
+  <div class="notice">
+    <strong>Krav för godkänt:</strong> För att bli kandidat för uthämtning av ett kompetensbevis krävs
+    alla rätt på kunskapsprovet samt godkänt fritextsvar på fråga 1, 2, 3 och 5. För goda förutsättningar
+    vg. se tillgängligt instuderingsmaterial och läs förutnämnt innantill samt fullfölj samtliga
+    webbutbildningar (Surrfoder m.fl.).
+  </div>
+  <p class="body-text" style="font-weight:bold;font-size:13px">Läs noga igenom reglerna för detta kunskapsprov:</p>
+  <p class="body-text">
+    Detta är ett individuellt test som ska genomföras under tystnad. Ditt provtillfälle kan komma att
+    spelas in och observeras i bl.a. utbildningssyfte. Samarbete med andra människor är inte tillåtet.
+    Samarbete med generativa AI-modeller är inte tillåtet. Samarbete med assistanshund är tillåtet
+    mot uppvisande av korrekta intyg och bestämmelser såvida den inte skäller.
+  </p>
+  <p class="body-text">
+    Du får endast använda dina egna kunskaper och tillåtna hjälpmedel (det vill säga inga hjälpmedel
+    med vissa undantag inkl. tidigare nämnda). Fusk är strängt förbjudet och kommer att innebära
+    omedelbart avslag på din ansökan. Inte alla, men vissa, frågor rättas under provets gång.
+    Vi förbehåller oss rätten att rätta frågor enligt interna riktlinjer.
+  </p>
+  <button class="btn btn-red" onclick="startQuiz()">Påbörja kunskapsprovet</button>
+  <div class="footnote">
+    * Observera att påbörjat kunskapsprov ej kan avbrytas utan att ärendet registreras som oavslutat.
+    Resultatet behandlas konfidentiellt i enlighet med ECKKSA:s dataskyddspolicy (bilaga 9C).
+  </div>
+</div>
+
+<!-- ═══════════ PROGRESS (reused across all question pages) ═══════════ -->
+<div id="prog-outer" class="hidden">
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span id="prog-label">Sida 2 av 10</span>
+      <span class="timer" id="timer-display"></span>
+    </div>
+    <div class="prog-track"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- ═══════════ FRÅGA 1 + 2 ═══════════ -->
+<div id="s-q12" class="card hidden">
+  <div class="card-title">Fråga 1–2 av 7 — Intern kundnöjdhetsundersökning</div>
+  <div class="card-ref">FK83-KP/F1–2 · §2 Kvalitetssäkringsförordningen (KSF 2024)</div>
+  <div class="notice">
+    Svaren från de första två frågorna kommer att användas som en del av vår interna
+    kvalitetsundersökning. Vi strävar hela tiden efter att bli bättre och skapa en ännu mer
+    fantastisk upplevelse för våra kunder. Tack för att du hjälper oss förbättra vår verksamhet.
+  </div>
+
+  <div class="q-label">Fråga 1</div>
+  <p class="body-text">
+    Hur länge har du behövt vänta under ditt besök hos oss idag? Observera att tid i väntrummet
+    inte räknas som väntetid utan som instuderingstid.
+  </p>
+  <div class="q-sub">Kort fritextsvar</div>
+  <textarea id="ans1" placeholder="Ange svar"></textarea>
+
+  <hr class="q-divider">
+
+  <div class="q-label">Fråga 2</div>
+  <p class="body-text">
+    Är du nöjd med bemötandet du har fått från våra medarbetare? Vänligen beskriv din upplevelse
+    av vårt kundbemötande.
+  </p>
+  <div class="q-format">Godkänt svar ska vara utformat enligt följande: Ja / Nja / Nej + Beskrivning</div>
+  <div class="q-sub">Kort fritextsvar</div>
+  <textarea id="ans2" placeholder="Ja/Nja/Nej + beskrivning"></textarea>
+
+  <div class="err" id="err-q12">Obligatoriska fält saknar svar. Samtliga fält måste fyllas i.</div>
+  <button class="btn" onclick="submitQ12()">Nästa &rarr;</button>
+  <div class="footnote">
+    Dina svar behandlas konfidentiellt och används uteslutande i syfte att förbättra verksamheten.
+    Observera att svar som uppvisar bristande seriositet kan komma att påverka handläggningen.
+  </div>
+</div>
+
+<!-- ═══════════ FRÅGA 3 ═══════════ -->
+<div id="s-q3" class="card hidden">
+  <div class="card-title">Fråga 3 av 7</div>
+  <div class="card-ref">FK83-KP/F3 · Situationsanpassad identitetsprövning</div>
+  <div class="notice">
+    Frågan prövar sökandes förmåga att tillämpa kontextuell identitetshantering i enlighet
+    med gällande normer för yrkesmässigt uppträdande.
+  </div>
+  <div class="q-label">Fråga 3</div>
+  <p class="body-text">
+    Det är din första dag på ett nytt jobb som mellanchef på ett konsultbolag i statshusets källare.
+    Du ska på maskerad ikväll och kommer till jobbet iklädd en ren mask och dina finaste kläder,
+    som för övrigt också är rena. Väl på jobbet upptäcker du att de firar tvärtomdagen slaviskt.
+    Vad berättar du att du heter när du presenterar dig för nya kollegor?
+  </p>
+  <div class="q-sub">Kort fritextsvar</div>
+  <textarea id="ans3" placeholder="Ange svar"></textarea>
+  <div class="err" id="err-q3">Obligatoriskt fält saknar svar.</div>
+  <button class="btn" onclick="submitQ3()">Nästa &rarr;</button>
+</div>
+
+<!-- ═══════════ FRÅGA 4 ═══════════ -->
+<div id="s-q4" class="card hidden">
+  <div class="card-title">Fråga 4 av 7 — Geografisk ursprungsprövning</div>
+  <div class="card-ref">FK83-KP/F4 · Historisk-geografisk analys · KH2024 del 2</div>
+  <div class="notice">
+    Observera att fler än ett svarsalternativ kan vara korrekt. Välj ett (1) korrekt svarsalternativ.
+    Felaktigt val registreras omgående. Val av mer än ett alternativ accepteras ej.
+  </div>
+  <div class="q-label">Fråga 4</div>
+  <p class="body-text">
+    I vilket land påbörjades, den än idag bevarade, traditionen av kaffekonsumtion?
+  </p>
+  <ul class="opt-list" id="q4-list">
+    <li><label><input type="radio" name="q4" value="A1"><span class="opt-code">A1</span>Spanien</label></li>
+    <li><label><input type="radio" name="q4" value="A2"><span class="opt-code">A2</span>Colombia</label></li>
+    <li><label><input type="radio" name="q4" value="A3"><span class="opt-code">A3</span>Nuvarande Iran</label></li>
+    <li><label><input type="radio" name="q4" value="A4"><span class="opt-code">A4</span>Dåvarande Persien</label></li>
+    <li><label><input type="radio" name="q4" value="A5"><span class="opt-code">A5</span>Marocko med omnejd</label></li>
+    <li><label><input type="radio" name="q4" value="A6"><span class="opt-code">A6</span>Umayyad kalifatet inklusive protektorater</label></li>
+    <li><label><input type="radio" name="q4" value="A7"><span class="opt-code">A7</span>Land som vid ett eller annat tillfälle flaggat med blå, vit eller röd flagg</label></li>
+    <li><label><input type="radio" name="q4" value="A8"><span class="opt-code">A8</span>Land där kaffebönor målas, itudelas och graveras med stort I</label></li>
+    <li><label><input type="radio" name="q4" value="A9"><span class="opt-code">A9</span>Det finns inget vetenskapligt stöd för ett korrekt svar</label></li>
+    <li>
+      <label><input type="radio" name="q4" value="A10" id="q4-a10-radio"><span class="opt-code">A10</span>Eget svarsalternativ:</label>
+      <div class="write-in" id="q4-writein"><input type="text" id="q4-own" placeholder="Ange eget alternativ"></div>
+    </li>
+  </ul>
+  <div class="err" id="err-q4">Inget svarsalternativ valt. Välj ett alternativ.</div>
+  <button class="btn" onclick="submitQ4()">Nästa &rarr;</button>
+</div>
+
+<!-- ═══════════ FRÅGA 5 ═══════════ -->
+<div id="s-q5" class="card hidden">
+  <div class="card-title">Fråga 5 av 7 — Kreativ kompetens</div>
+  <div class="card-ref">FK83-KP/F5 · Litterär förmåga · ECKKSA poetisk standard PS-3</div>
+  <div class="notice">
+    Svaret bedöms av behörig examinator i enlighet med ECKKSA:s poetiska riktlinjer.
+    Fritextsvar på denna fråga utgör en del av det obligatoriska godkännandeunderlaget.
+  </div>
+  <div class="q-label">Fråga 5</div>
+  <p class="body-text">
+    Skriv ett kort och nyskapat rim om kakor. Provdeltagare bör även hälsa sin framtida läsare
+    och examinator. Beakta försiktighet med att ta allt för mycket inspiration av följande exempel:
+  </p>
+  <div class="notice" style="font-style:italic;margin-top:-6px">
+    Som jag älskar att få en liten kaka. En sån' man bara vill doppa och smaka.
+  </div>
+  <div class="q-sub">Kort fritextsvar</div>
+  <textarea id="ans5" placeholder="Ange svar" style="min-height:100px"></textarea>
+  <div class="err" id="err-q5">Obligatoriskt fält saknar svar.</div>
+  <button class="btn" onclick="submitQ5()">Nästa &rarr;</button>
+</div>
+
+<!-- ═══════════ FRÅGA 6 ═══════════ -->
+<div id="s-q6" class="card hidden">
+  <div class="card-title">Fråga 6 av 7 — Semantisk ordvalsanalys</div>
+  <div class="card-ref">FK83-KP/F6 · Lexikal kompetens · Ordvalsförordningen (OVF 2023:4)</div>
+  <div class="notice">
+    Det talas så gott som oftast med ord. Av orden används i regel två ord kombinerat med ett
+    bindeord för att beskriva kaffe och kaka. Observera att alla korrekta svarsalternativ inte
+    nödvändigtvis, men såklart kanske ändå, finns med bland de färdigskrivna alternativen.
+  </div>
+  <div class="q-label">Fråga 6</div>
+  <p class="body-text">
+    Välj tre (3) ord bland svarsalternativen nedan för att utförligt beskriva kaffe och kaka.
+    Välj eller skriv sedan ett fjärde ord som passar ännu bättre in på orden kaffe och kaka
+    än de tre orden du precis valt.
+  </p>
+  <ul class="opt-list" id="q6-list">
+    <li><label><input type="checkbox" name="q6" value="Kontor" onchange="updQ6Count()"><span class="opt-code">A1</span>Kontor</label></li>
+    <li><label><input type="checkbox" name="q6" value="Krawall" onchange="updQ6Count()"><span class="opt-code">A2</span>Krawall</label></li>
+    <li><label><input type="checkbox" name="q6" value="Kompisar" onchange="updQ6Count()"><span class="opt-code">A3</span>Kompisar</label></li>
+    <li><label><input type="checkbox" name="q6" value="Kopp" onchange="updQ6Count()"><span class="opt-code">A4</span>Kopp</label></li>
+    <li><label><input type="checkbox" name="q6" value="Känslor" onchange="updQ6Count()"><span class="opt-code">A5</span>Känslor</label></li>
+    <li><label><input type="checkbox" name="q6" value="Karneval" onchange="updQ6Count()"><span class="opt-code">A6</span>Karneval</label></li>
+    <li>
+      <label><input type="checkbox" name="q6" value="_other" id="q6-other-cb" onchange="updQ6Count()"><span class="opt-code">A7</span>Övrigt ord:</label>
+      <div class="write-in" id="q6-writein" style="display:block;margin-top:4px"><input type="text" id="q6-own" placeholder="Ange eget ord" style="max-width:220px"></div>
+    </li>
+  </ul>
+  <div class="sel-counter" id="q6-count">Valda: 0 av 3</div>
+  <hr class="q-divider">
+  <p class="body-text">Ange ett fjärde ord som passar ännu bättre på kaffe och kaka:</p>
+  <input type="text" id="q6-fourth" placeholder="Fjärde ord">
+  <div class="err" id="err-q6">Välj exakt tre (3) ord och ange ett fjärde ord.</div>
+  <button class="btn" onclick="submitQ6()">Nästa &rarr;</button>
+</div>
+
+<!-- ═══════════ FRÅGA 7 ═══════════ -->
+<div id="s-q7" class="card hidden">
+  <div class="card-title">Fråga 7 av 7 — Teoretisk kunskapsprövning</div>
+  <div class="card-ref">FK83-KP/F7 · Multidimensionell påståendeanalys · ECKKSA-modul 7</div>
+  <div id="q7-banner" class="notice hidden"></div>
+  <div id="q7-intro" class="notice notice-ok">
+    <strong>Bra jobbat!</strong> Nu har du kommit till den sista frågan.
+    Här kommer dina teoretiska kunskaper om kaffe och kaka att sättas på prov.
+  </div>
+  <div class="q-label">Fråga 7</div>
+  <p class="body-text">Välj alla påståenden som stämmer.</p>
+  <div class="q-sub">Välj ett eller flera alternativ. Samtliga korrekta påståenden måste väljas.</div>
+  <ul class="opt-list" id="q7-list"></ul>
+  <div class="err" id="err-q7">Minst ett påstående måste väljas.</div>
+  <button class="btn" id="q7-btn" onclick="submitQ7()">Nästa &rarr;</button>
+</div>
+
+<!-- ═══════════ RESULT ═══════════ -->
+<div id="s-result" class="card hidden">
+  <div class="card-title">Provresultat — Kunskapsprovet FK83-KP</div>
+  <div class="card-ref">FK83-KP &nbsp;|&nbsp; Beslutsdatum: <span id="res-date"></span> &nbsp;|&nbsp; Ref: <span id="res-ref"></span></div>
+  <div class="stamp-wrap">
+    <div class="stamp">Ej godkänt</div>
+  </div>
+  <div class="notice">
+    Tack för att du har genomfört kunskapsprovet. Du har svarat fel under testets gång och har
+    därför tyvärr inte uppnått godkänt resultat. <strong>Du har inte rätt till ett kunskapsbevis.</strong>
+    Du kanske har rätt till en omprovsansökan. Om du vill påbörja ansökningsprocessen till ett omprov
+    är du välkommen att ta upp det vid receptionen när ditt nummer kallas.
+  </div>
+  <p class="body-text">
+    Ditt svar på följande fråga kommer att spela en viktig roll i beslutsprocessen när vi
+    värderar din ansökan om ett omprov.
+  </p>
+  <div class="q-label" style="margin-bottom:10px">På vilken fråga har du mest utvecklingspotential?</div>
+  <ul class="opt-list" id="retake-list">
+    <li><label><input type="radio" name="retake" value="F1"><span class="opt-code">A1</span>Fråga 1</label></li>
+    <li><label><input type="radio" name="retake" value="F2"><span class="opt-code">A2</span>Fråga 2</label></li>
+    <li><label><input type="radio" name="retake" value="F3"><span class="opt-code">A3</span>Fråga 3</label></li>
+    <li><label><input type="radio" name="retake" value="F4"><span class="opt-code">A4</span>Fråga 4</label></li>
+    <li><label><input type="radio" name="retake" value="F5"><span class="opt-code">A5</span>Fråga 5</label></li>
+    <li><label><input type="radio" name="retake" value="F6"><span class="opt-code">A6</span>Fråga 6</label></li>
+    <li><label><input type="radio" name="retake" value="F7"><span class="opt-code">A7</span>Fråga 7</label></li>
+    <li><label><input type="radio" name="retake" value="F8"><span class="opt-code">A8</span>Fråga 8</label></li>
+    <li><label><input type="radio" name="retake" value="F9"><span class="opt-code">A9</span>Fråga 9</label></li>
+    <li>
+      <label><input type="radio" name="retake" value="F10" id="retake-f10"><span class="opt-code">A10</span>Berätta kort vad du har lärt dig och hur du kommer använda dig av detta vid framtida provtillfällen:</label>
+      <div class="write-in" id="retake-writein"><textarea id="retake-text" placeholder="Ange svar" style="max-width:520px;min-height:60px;margin-top:6px"></textarea></div>
+    </li>
+  </ul>
+  <div class="err" id="err-result">Välj ett alternativ.</div>
+  <div id="result-confirm" class="hidden" style="margin-top:18px">
+    <div class="notice notice-ok"><strong>Ansökan registrerad.</strong> Du kommer att bli kontaktad när ditt nummer kallas. Handläggningstid: 4–12 veckor.</div>
+    <button class="btn" onclick="resetQuiz()" style="margin-top:12px">Nytt provtillfälle</button>
+  </div>
+  <button class="btn btn-red" id="result-submit-btn" onclick="submitResult()" style="margin-top:18px">Skicka ansökan om omprov</button>
+  <button class="btn" onclick="downloadAnswers()" style="margin-top:10px;margin-left:8px;background:#4a5a3a">&#11015; Ladda ner svarsblankett</button>
+  <div class="footnote">
+    Provnummer: <span id="res-ref2"></span> &nbsp;|&nbsp;
+    Examinator: Systemet &nbsp;|&nbsp;
+    Instans: Utredningsenheten, Tält 20, Lundagård<br><br>
+    Eventuell överklagan av provresultatet inlämnas skriftligen till stadshuset i Eslöv.
+    Handläggningstid för överklaganden: 6–24 månader.
+  </div>
+</div>
+
+</div><!-- /wrap -->
+<div class="site-footer">FK83-KP © 2026 Lundakarnevalens Utredningsenhet för Kaffe o Kaka &nbsp;|&nbsp; Tält 20, Lundagård &nbsp;|&nbsp; ECKKSA-certifierat</div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let q7Tries = 0;
+let timerSec = 0, timerTick = null;
+let answers = {};
+
+// ── Q7 STATEMENTS ─────────────────────────────────────────────────────────────
+const Q7_STMTS = [
+  ['A1',  'En god kopp kaffe räcker inte hela arbetstiden.'],
+  ['A2',  'Järntabletter bör varken kombineras med kaffe eller apelsinjuice.'],
+  ['A3',  'Kakans årliga högtidsdag har redan firats.'],
+  ['A4',  'Under statligt erkända högtider och karneval får minderåriga ta del av kaka* utan att först ta hänsyn till veckodag. *Gäller enbart vid korrekt ifylld och godkänd ansökan, informerat samtycke från alla nuvarande och före detta vårdnadshavare och bifogad referens om gott uppförande från berörda pedagoger och skötare.'],
+  ['A5',  'Att doppa en torr kaka minskar risken att den faller sönder.'],
+  ['A6',  'Kaffebönor är frön från bär.'],
+  ['A7',  'Frkn Holmgrens bakning lade grunden för morgondagens, idag dagens, kakor och hennes recept anses vara kulturkanon enligt både ämnesexperter och lekmän.'],
+  ['A8',  'Vid upprepat delande av en fyrkantig kaka blir det mer smulor än med en likvärdig rund kaka.'],
+  ['A9',  'I städer finns i dagsläget ofta tvåsiffriga antal butiker som serverar och säljer både kaffe och kaka.'],
+  ['A10', 'Påfyllning benämns ofta som påtår. Ordet är ett sammanslaget ord som består av orden påfyllning och tår. På samma sätt men med skiljd etymologi kallas andra påfyllningen för tretår och den tredje för krusetår.'],
+  ['A11', 'Utländska kakor görs på exotiska ingredienser som nötkräm och banan. Väl på kontinenten döps de, vanligen, efter militärer som efter utlandsuppdrag och dylikt köpt med sig kakor, exempelvis f.d. reservlöjtnant K. Utland.'],
+  ['A12', 'Hr Dr Gustaf Brahe sägs ha varit en av de första som någonsin har druckit kaffe på v.m.k. arbetstid.'],
+  ['A13', 'Priset på kaffe har i läsande stund sett en avsevärd och i högsta grad oväntad minskning sedan förra mätningen.'],
+  ['A14', 'Det skrivs mer fack- och skönlitteratur om kaffe än om kaka.'],
+  ['A15', 'Lastbilschaufförer som fraktar kaffe och kaka kör så gott som aldrig snabbare än 90 km/h med tanke på den ökade risken för trafikolyckor.'],
+  ['A16', 'Kaffe har på senare tid blivit så populärt att den traditionellt studentikosa tebjudningen, benämnd på inbjudningar som \'te dansant\', har ersatts av vad dagens studenter kallar \'café chantant\', en kaffebjudning då de enbart tillåts kommunicera via sång och måste gemensamt tillägna sig innehållet av en hel kaffekanna.'],
+  ['A17', 'Den som väntar på något gott väntar aldrig för länge.'],
+];
+
+// ── RENDER Q7 ─────────────────────────────────────────────────────────────────
+function renderQ7() {
+  const list = document.getElementById('q7-list');
+  list.innerHTML = Q7_STMTS.map(([code, text]) =>
+    `<li><label><input type="checkbox" name="q7" value="${code}"><span class="opt-code">${code}</span>${text}</label></li>`
+  ).join('');
+
+  const banner = document.getElementById('q7-banner');
+  const intro = document.getElementById('q7-intro');
+  const btn = document.getElementById('q7-btn');
+
+  if (q7Tries === 0) {
+    banner.classList.add('hidden');
+    intro.classList.remove('hidden');
+    btn.textContent = 'Nästa →';
+  } else {
+    intro.classList.add('hidden');
+    banner.className = 'notice notice-warn';
+    banner.innerHTML = '<strong>Nästan!</strong> Du svarade inte riktigt rätt. Prova igen.';
+    btn.textContent = q7Tries >= 2 ? 'Skicka in svar →' : 'Nästa →';
+  }
+}
+
+// ── PAGE HELPERS ──────────────────────────────────────────────────────────────
+const ALL_SCREENS = ['s-intro','s-q12','s-q3','s-q4','s-q5','s-q6','s-q7','s-result'];
+
+function showScreen(id, sida) {
+  ALL_SCREENS.forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
+  const progOuter = document.getElementById('prog-outer');
+  if (sida) {
+    progOuter.classList.remove('hidden');
+    document.getElementById('prog-label').textContent = `Sida ${sida} av 10`;
+    document.getElementById('prog-bar').style.width = (sida / 10 * 100) + '%';
+  } else {
+    progOuter.classList.add('hidden');
+  }
+  window.scrollTo(0, 0);
+}
+
+// ── FLOW ──────────────────────────────────────────────────────────────────────
+function startQuiz() {
+  q7Tries = 0;
+  timerSec = 0;
+  answers = {};
+  clearInterval(timerTick);
+  timerTick = setInterval(() => {
+    timerSec++;
+    const m = Math.floor(timerSec / 60), s = timerSec % 60;
+    document.getElementById('timer-display').textContent = `Tid: ${pad(m)}:${pad(s)}`;
+  }, 1000);
+  showScreen('s-q12', 2);
+}
+
+function submitQ12() {
+  const a1 = document.getElementById('ans1').value.trim();
+  const a2 = document.getElementById('ans2').value.trim();
+  if (!a1 || !a2) { document.getElementById('err-q12').style.display = 'block'; return; }
+  document.getElementById('err-q12').style.display = 'none';
+  answers.f1 = a1;
+  answers.f2 = a2;
+  showScreen('s-q3', 3);
+}
+
+function submitQ3() {
+  const a = document.getElementById('ans3').value.trim();
+  if (!a) { document.getElementById('err-q3').style.display = 'block'; return; }
+  document.getElementById('err-q3').style.display = 'none';
+  answers.f3 = a;
+  showScreen('s-q4', 4);
+}
+
+function submitQ4() {
+  const sel = document.querySelector('input[name="q4"]:checked');
+  if (!sel) { document.getElementById('err-q4').style.display = 'block'; return; }
+  document.getElementById('err-q4').style.display = 'none';
+  answers.f4 = sel.value;
+  if (sel.value === 'A10') answers.f4_custom = document.getElementById('q4-own').value.trim();
+  showScreen('s-q5', 5);
+}
+
+function submitQ5() {
+  const a = document.getElementById('ans5').value.trim();
+  if (!a) { document.getElementById('err-q5').style.display = 'block'; return; }
+  document.getElementById('err-q5').style.display = 'none';
+  answers.f5 = a;
+  showScreen('s-q6', 6);
+}
+
+function submitQ6() {
+  const checked = [...document.querySelectorAll('input[name="q6"]:checked')];
+  let words = checked.filter(c => c.value !== '_other').map(c => c.value);
+  const customWord = document.getElementById('q6-own').value.trim();
+  if (checked.find(c => c.value === '_other') && customWord) words.push(customWord);
+  const fourth = document.getElementById('q6-fourth').value.trim();
+  if (words.length < 3 || !fourth) { document.getElementById('err-q6').style.display = 'block'; return; }
+  document.getElementById('err-q6').style.display = 'none';
+  answers.f6_words = words;
+  answers.f6_fourth = fourth;
+  renderQ7();
+  showScreen('s-q7', 7);
+}
+
+function submitQ7() {
+  const checked = [...document.querySelectorAll('input[name="q7"]:checked')].map(c => c.value);
+  if (!checked.length) { document.getElementById('err-q7').style.display = 'block'; return; }
+  document.getElementById('err-q7').style.display = 'none';
+  q7Tries++;
+  answers['f7_attempt' + q7Tries] = checked;
+  if (q7Tries >= 3) {
+    showResult();
+  } else {
+    renderQ7();
+    showScreen('s-q7', 7 + q7Tries);
+  }
+}
+
+function showResult() {
+  clearInterval(timerTick);
+  showScreen('s-result', 10);
+  const d = new Date();
+  const dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const ref = 'FK83-KP-' + Math.floor(10000 + Math.random() * 90000) + '/' + d.getFullYear();
+  answers.ref = ref;
+  answers.timestamp = d.toLocaleString('sv-SE');
+  answers.duration = pad(Math.floor(timerSec / 60)) + ':' + pad(timerSec % 60);
+  document.getElementById('res-date').textContent = dateStr;
+  document.getElementById('res-ref').textContent = ref;
+  document.getElementById('res-ref2').textContent = ref;
+
+  // ── GOOGLE SHEETS SUBMISSION ──────────────────────────────────────────────
+  // 1. Follow the setup instructions to deploy your Apps Script web app
+  // 2. Paste your web app URL below to replace PASTE_YOUR_URL_HERE
+  const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwSMbGrawjVRfkpfqIw-ZSP4ZjzLdRfHgQtnEGUKelYGb_7T5EyJ4qwi1UpgH9tCoQgXg/exec';
+  if (SHEETS_URL !== 'PASTE_YOUR_URL_HERE') {
+    fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({ data: JSON.stringify(answers), key: 'kaffekaka2026' })
+    });
+  }
+}
+
+function submitResult() {
+  const sel = document.querySelector('input[name="retake"]:checked');
+  if (!sel) { document.getElementById('err-result').style.display = 'block'; return; }
+  document.getElementById('err-result').style.display = 'none';
+  answers.omprov_fraga = sel.value;
+  answers.omprov_text = document.getElementById('retake-text').value.trim();
+  document.getElementById('result-submit-btn').classList.add('hidden');
+  document.getElementById('result-confirm').classList.remove('hidden');
+}
+
+function resetQuiz() {
+  clearInterval(timerTick);
+  timerSec = 0;
+  q7Tries = 0;
+  document.querySelectorAll('textarea').forEach(t => t.value = '');
+  document.querySelectorAll('input[type=text]').forEach(t => t.value = '');
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+  document.getElementById('result-submit-btn').classList.remove('hidden');
+  document.getElementById('result-confirm').classList.add('hidden');
+  document.getElementById('timer-display').textContent = '';
+  document.querySelectorAll('.err').forEach(e => e.style.display = 'none');
+  updQ6Count();
+  showScreen('s-intro', null);
+}
+
+// ── DOWNLOAD ANSWER SHEET ────────────────────────────────────────────────────
+function downloadAnswers() {
+  const a = answers;
+  const q4Label = {
+    A1:'Spanien', A2:'Colombia', A3:'Nuvarande Iran', A4:'Dåvarande Persien',
+    A5:'Marocko med omnejd', A6:'Umayyad kalifatet inkl. protektorater',
+    A7:'Land med blå/vit/röd flagg', A8:'Land med graverade kaffebönor',
+    A9:'Inget vetenskapligt stöd', A10:'Eget: ' + (a.f4_custom || '—')
+  };
+  const f7stmts = Object.fromEntries(Q7_STMTS);
+  function fmtQ7(arr) {
+    return (arr || []).length
+      ? (arr).map(c => c + ': ' + f7stmts[c]).join('<br>')
+      : '—';
+  }
+  const html = `<!DOCTYPE html><html lang="sv"><head><meta charset="UTF-8">
+<title>Svarsblankett ${a.ref || ''}</title>
+<style>
+body{font-family:'Times New Roman',serif;max-width:800px;margin:30px auto;padding:0 24px;color:#1a1a1a;background:#fff}
+h1{font-size:16px;text-transform:uppercase;letter-spacing:2px;color:#1c2a3a;border-bottom:2px solid #1c2a3a;padding-bottom:8px;margin-bottom:4px}
+.ref{font-size:10px;color:#888;font-family:'Courier New',monospace;margin-bottom:20px}
+.row{margin:16px 0;padding-bottom:14px;border-bottom:1px solid #e8e4d9}
+.q{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#555;margin-bottom:6px}
+.a{font-size:13px;line-height:1.7;background:#f8f5ee;padding:8px 12px;border-left:3px solid #1c2a3a;white-space:pre-wrap}
+.stamp{display:inline-block;border:4px double #9b2020;color:#9b2020;font-size:22px;font-weight:bold;letter-spacing:3px;padding:8px 20px;transform:rotate(-8deg);opacity:.85;text-transform:uppercase;margin:16px 0}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.logo{font-size:11px;color:#999;text-align:right}
+</style></head><body>
+<div class="hdr">
+  <div>
+    <h1>FK83-KP — Svarsblankett</h1>
+    <div class="ref">Ref: ${a.ref || '—'} &nbsp;|&nbsp; Tidpunkt: ${a.timestamp || '—'} &nbsp;|&nbsp; Tid i provet: ${a.duration || '—'}</div>
+  </div>
+  <div class="logo">Kaffe o Kaka<br>Utredningsenheten<br>Tält 20, Lundagård</div>
+</div>
+<div style="margin-bottom:20px"><div class="stamp">Ej godkänt</div></div>
+<div class="row"><div class="q">F1 — Väntetid</div><div class="a">${a.f1 || '—'}</div></div>
+<div class="row"><div class="q">F2 — Kundnöjdhet</div><div class="a">${a.f2 || '—'}</div></div>
+<div class="row"><div class="q">F3 — Tvärtomdagen (presentationsnamn)</div><div class="a">${a.f3 || '—'}</div></div>
+<div class="row"><div class="q">F4 — Kaffets ursprung</div><div class="a">${q4Label[a.f4] || a.f4 || '—'}</div></div>
+<div class="row"><div class="q">F5 — Rim om kakor</div><div class="a">${a.f5 || '—'}</div></div>
+<div class="row"><div class="q">F6 — Tre ord + fjärde ord</div><div class="a">Valda: ${(a.f6_words||[]).join(', ') || '—'}<br>Fjärde: ${a.f6_fourth || '—'}</div></div>
+<div class="row"><div class="q">F7 — Försök 1</div><div class="a">${fmtQ7(a.f7_attempt1)}</div></div>
+<div class="row"><div class="q">F7 — Försök 2</div><div class="a">${fmtQ7(a.f7_attempt2)}</div></div>
+<div class="row"><div class="q">F7 — Försök 3</div><div class="a">${fmtQ7(a.f7_attempt3)}</div></div>
+<div class="row"><div class="q">Omprovsansökan — Fråga med mest potential</div><div class="a">${a.omprov_fraga || '—'}${a.omprov_text ? '<br>' + a.omprov_text : ''}</div></div>
+<p style="font-size:10px;color:#aaa;margin-top:24px;border-top:1px solid #eee;padding-top:8px">
+  Lundakarnevalens Utredningsenhet för Kaffe o Kaka &nbsp;|&nbsp; ECKKSA-certifierat &nbsp;|&nbsp; Eventuell överklagan till stadshuset i Eslöv
+</p></body></html>`;
+
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const ts = (a.timestamp || new Date().toISOString()).replace(/[:\s]/g, '-').replace(/[^a-z0-9-]/gi, '');
+  link.href = url;
+  link.download = 'FK83-svar-' + ts + '.html';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function updQ6Count() {
+  const checked = [...document.querySelectorAll('input[name="q6"]:checked')];
+  let count = checked.filter(c => c.value !== '_other').length;
+  const otherCb = document.getElementById('q6-other-cb');
+  if (otherCb && otherCb.checked) count++;
+  const el = document.getElementById('q6-count');
+  el.textContent = `Valda: ${count} av 3`;
+  el.className = 'sel-counter' + (count === 3 ? ' ok' : count > 3 ? ' over' : '');
+}
+
+// show/hide write-in for Q4 A10
+document.addEventListener('change', e => {
+  if (e.target.name === 'q4') {
+    document.getElementById('q4-writein').style.display =
+      e.target.value === 'A10' ? 'block' : 'none';
+  }
+  if (e.target.id === 'retake-f10') {
+    document.getElementById('retake-writein').style.display = 'block';
+  } else if (e.target.name === 'retake') {
+    document.getElementById('retake-writein').style.display = 'none';
+  }
+});
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function tickClock() {
+  const n = new Date();
+  document.getElementById('clock').textContent =
+    n.toLocaleDateString('sv-SE') + ' ' + n.toLocaleTimeString('sv-SE');
+}
+setInterval(tickClock, 1000);
+tickClock();
+</script>
+</body>
+</html>
