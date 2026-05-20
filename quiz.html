@@ -164,7 +164,6 @@ input[type=text]{border:1px solid #aaa;padding:7px 10px;font-size:13px;font-fami
     Hur länge har du behövt vänta under ditt besök hos oss idag? Observera att tid i väntrummet
     inte räknas som väntetid utan som instuderingstid.
   </p>
-  <div class="q-sub">Kort fritextsvar</div>
   <textarea id="ans1" placeholder="Ange svar"></textarea>
 
   <hr class="q-divider">
@@ -175,7 +174,6 @@ input[type=text]{border:1px solid #aaa;padding:7px 10px;font-size:13px;font-fami
     av vårt kundbemötande.
   </p>
   <div class="q-format">Godkänt svar ska vara utformat enligt följande: Ja / Nja / Nej + Beskrivning</div>
-  <div class="q-sub">Kort fritextsvar</div>
   <textarea id="ans2" placeholder="Ja/Nja/Nej + beskrivning"></textarea>
 
   <div class="err" id="err-q12">Obligatoriska fält saknar svar. Samtliga fält måste fyllas i.</div>
@@ -201,7 +199,6 @@ input[type=text]{border:1px solid #aaa;padding:7px 10px;font-size:13px;font-fami
     som för övrigt också är rena. Väl på jobbet upptäcker du att de firar tvärtomdagen slaviskt.
     Vad berättar du att du heter när du presenterar dig för nya kollegor?
   </p>
-  <div class="q-sub">Kort fritextsvar</div>
   <textarea id="ans3" placeholder="Ange svar"></textarea>
   <div class="err" id="err-q3">Obligatoriskt fält saknar svar.</div>
   <button class="btn" onclick="submitQ3()">Nästa &rarr;</button>
@@ -254,7 +251,6 @@ input[type=text]{border:1px solid #aaa;padding:7px 10px;font-size:13px;font-fami
   <div class="notice" style="font-style:italic;margin-top:-6px">
     Som jag älskar att få en liten kaka. En sån' man bara vill doppa och smaka.
   </div>
-  <div class="q-sub">Kort fritextsvar</div>
   <textarea id="ans5" placeholder="Ange svar" style="min-height:100px"></textarea>
   <div class="err" id="err-q5">Obligatoriskt fält saknar svar.</div>
   <button class="btn" onclick="submitQ5()">Nästa &rarr;</button>
@@ -340,11 +336,11 @@ input[type=text]{border:1px solid #aaa;padding:7px 10px;font-size:13px;font-fami
     <li><label><input type="radio" name="retake" value="F7"><span class="opt-code">A7</span>Fråga 7</label></li>
     <li><label><input type="radio" name="retake" value="F8"><span class="opt-code">A8</span>Fråga 8</label></li>
     <li><label><input type="radio" name="retake" value="F9"><span class="opt-code">A9</span>Fråga 9</label></li>
-    <li>
-      <label><input type="radio" name="retake" value="F10" id="retake-f10"><span class="opt-code">A10</span>Berätta kort vad du har lärt dig och hur du kommer använda dig av detta vid framtida provtillfällen:</label>
-      <div class="write-in" id="retake-writein"><textarea id="retake-text" placeholder="Ange svar" style="max-width:520px;min-height:60px;margin-top:6px"></textarea></div>
-    </li>
   </ul>
+  <div id="retake-extra" class="hidden" style="margin-top:14px">
+    <div class="q-sub" style="color:#555;font-style:normal;margin-bottom:6px">Berätta kort vad du har lärt dig och hur du kommer använda dig av detta vid framtida provtillfällen:</div>
+    <textarea id="retake-text" placeholder="Ange svar" style="max-width:520px;min-height:60px"></textarea>
+  </div>
   <div class="err" id="err-result">Välj ett alternativ.</div>
   <div id="result-confirm" class="hidden" style="margin-top:18px">
     <div class="notice notice-ok"><strong>Ansökan registrerad.</strong> Du kommer att bli kontaktad när ditt nummer kallas.</div>
@@ -552,6 +548,7 @@ function resetQuiz() {
   document.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
   document.getElementById('result-submit-btn').classList.remove('hidden');
   document.getElementById('result-confirm').classList.add('hidden');
+  document.getElementById('retake-extra').classList.add('hidden');
   document.getElementById('timer-display').textContent = '';
   document.querySelectorAll('.err').forEach(e => e.style.display = 'none');
   updQ6Count();
@@ -635,10 +632,8 @@ document.addEventListener('change', e => {
     document.getElementById('q4-writein').style.display =
       e.target.value === 'A10' ? 'block' : 'none';
   }
-  if (e.target.id === 'retake-f10') {
-    document.getElementById('retake-writein').style.display = 'block';
-  } else if (e.target.name === 'retake') {
-    document.getElementById('retake-writein').style.display = 'none';
+  if (e.target.name === 'retake') {
+    document.getElementById('retake-extra').classList.remove('hidden');
   }
 });
 
