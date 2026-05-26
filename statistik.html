@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FK83 — Intern Granskningsrapport 2026</title>
+<style>
+  :root {
+    --navy: #1c2a3a;
+    --red: #9b2020;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --ink: #2c1810;
+    --light: #faf8f3;
+    --accent: #4a7a5a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e8e2d8;
+    font-family: 'Times New Roman', serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ─── COVER PAGE ─── */
+  .cover {
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 41px
+    );
+  }
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: clamp(22px, 5vw, 42px);
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .cover .subtitle {
+    font-size: 14px;
+    color: #aac;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+  }
+  .cover-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .stat-box {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #99aabb;
+    margin-top: 4px;
+  }
+  .cover-stamp {
+    display: inline-block;
+    border: 3px solid var(--red);
+    color: var(--red);
+    padding: 6px 20px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    margin-top: 40px;
+    opacity: 0.85;
+  }
+
+  /* ─── TOC NAV ─── */
+  .toc {
+    background: var(--navy);
+    border-top: 1px solid #2e3f54;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc a {
+    color: #99aabb;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid #2e3f54;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .toc a:hover {
+    color: var(--cream);
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 20px 20px;
+  }
+  .section-header {
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+  .section-title {
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: bold;
+    color: var(--navy);
+  }
+  .section-intro {
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 24px;
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+  }
+
+  /* ─── CARDS ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--light);
+    border: 1px solid #d4cfc7;
+    border-radius: 2px;
+    padding: 18px 16px;
+    position: relative;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.07);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 6px 16px rgba(0,0,0,0.12);
+  }
+  .card-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: bold;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .card-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .card-ref {
+    font-size: 10px;
+    color: #999;
+    margin-top: 10px;
+    font-family: monospace;
+  }
+  .card.card-wide {
+    grid-column: 1 / -1;
+  }
+  .card.card-poem {
+    background: #fffdf5;
+    border-left: 3px solid var(--gold);
+  }
+  .card.card-poem .card-text {
+    white-space: pre-line;
+    font-style: italic;
+  }
+  .card.card-highlight {
+    background: #fff8f8;
+    border-left: 3px solid var(--red);
+  }
+  .card.card-funny {
+    background: #f5fff8;
+    border-left: 3px solid var(--accent);
+  }
+
+  /* ─── FEATURED QUOTE ─── */
+  .featured {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 36px 40px;
+    border-radius: 3px;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .featured::before {
+    content: '❝';
+    font-size: 80px;
+    position: absolute;
+    top: -10px; left: 10px;
+    opacity: 0.1;
+    font-family: serif;
+  }
+  .featured blockquote {
+    font-size: clamp(16px, 2.5vw, 22px);
+    line-height: 1.5;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  .featured cite {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 12px;
+    font-style: normal;
+  }
+
+  /* ─── BACKWARDS NAMES TABLE ─── */
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .name-card {
+    background: var(--light);
+    border: 1px solid #d4cfc7;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.06);
+    transition: transform 0.15s;
+  }
+  .name-card:hover { transform: scale(1.03); }
+  .name-forward {
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .name-arrow { color: var(--gold); font-size: 16px; margin: 2px 0; }
+  .name-backwards {
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--navy);
+    font-family: monospace;
+  }
+  .name-special {
+    background: #fff8f0;
+    border: 1px solid var(--gold);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    text-align: center;
+    margin: 30px 0;
+    color: #bbb;
+    font-size: 13px;
+    letter-spacing: 4px;
+  }
+
+  /* ─── "VISA ALLA" SECTION ─── */
+  .all-btn-wrap {
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+  .btn-all {
+    background: transparent;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    padding: 12px 36px;
+    font-family: 'Times New Roman', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-all:hover {
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .all-answers {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .all-answers.open { display: block; }
+
+  .all-answers table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+  .all-answers thead {
+    background: var(--navy);
+    color: var(--cream);
+    position: sticky;
+    top: 48px;
+  }
+  .all-answers th {
+    padding: 10px 8px;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-right: 1px solid #2e3f54;
+  }
+  .all-answers td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #ece8e0;
+    vertical-align: top;
+    line-height: 1.4;
+    border-right: 1px solid #e8e4dc;
+  }
+  .all-answers tr:nth-child(even) td { background: #faf8f5; }
+  .all-answers tr:hover td { background: #f0ede5; }
+  .all-answers td.poem { font-style: italic; white-space: pre-line; }
+  .ref-cell { font-family: monospace; font-size: 10px; color: #888; white-space: nowrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: #556677;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── SEPARATOR ─── */
+  .section-sep {
+    max-width: 900px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px dashed #c8c0b0;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .names-grid { grid-template-columns: 1fr 1fr; }
+    .cover-stats { gap: 24px; }
+    .featured { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ COVER ═══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-label">Utredningsenheten · Tält 20 · Lundagård</div>
+  <h1>FK83 — Intern Granskningsrapport<br>Karneval 2026</h1>
+  <div class="subtitle">Sammanställning av inkomna provsvar &amp; utvalda observationer</div>
+  <div class="cover-stats">
+    <div class="stat-box"><span class="stat-num">157</span><span class="stat-label">Inlämnade provsvar</span></div>
+    <div class="stat-box"><span class="stat-num">0</span><span class="stat-label">Godkända</span></div>
+    <div class="stat-box"><span class="stat-num">157</span><span class="stat-label">Underkända</span></div>
+    <div class="stat-box"><span class="stat-num">∞</span><span class="stat-label">Kvalitet på rim</span></div>
+  </div>
+  <div class="cover-stamp">Konfidentiellt — Internt bruk</div>
+</div>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav class="toc">
+  <a href="#baklanges">Tvärtomdagen</a>
+  <a href="#rim">Rimkammaren</a>
+  <a href="#synpunkter">Synpunkter</a>
+  <a href="#ursprung">Kaffetursprung</a>
+  <a href="#fjarde">Fjärde ordet</a>
+  <a href="#alla">Alla svar</a>
+</nav>
+
+<!-- ═══════════════════════════════ SEKTION 1: TVÄRTOMDAGEN ═══════════════════════════════ -->
+<div class="section" id="baklanges">
+  <div class="section-header">
+    <span class="section-num">Sektion I</span>
+    <span class="section-title">Tvärtomdagsregistret</span>
+  </div>
+  <p class="section-intro">F3 uppmanade provtagaren att skriva sitt namn baklänges. Resultaten visar på varierande grad av regelefterlevnad, kreativ tolkning och filosofiskt motstånd.</p>
+
+  <div class="featured">
+    <blockquote>Tvärtom, jag heter inte.</blockquote>
+    <cite>FK83-KP-10526/2026 · Visade prov på exceptionell systemkritik</cite>
+  </div>
+
+  <div class="names-grid">
+    <div class="name-card">
+      <div class="name-forward">Barack Obama</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">amabo kcarab</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Tova Jacobsson</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Nossbocaj avoT</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Jakob heter jag!</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Bokaj reteh Gaj!</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Kristina</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Anitsirk</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Therese</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Esereht</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Linnea</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">aennil</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Inger</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Rengi</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Jessica</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Acissej</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Julia</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Ailuj</div>
+    </div>
+    <div class="name-card">
+      <div class="name-forward">Ella (bakofram)</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Ella inte heter jag</div>
+    </div>
+    <div class="name-card name-special">
+      <div class="name-forward">Okänt</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Svamp</div>
+    </div>
+    <div class="name-card name-special">
+      <div class="name-forward">Okänt</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">1942</div>
+    </div>
+    <div class="name-card name-special">
+      <div class="name-forward">Okänt</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Död</div>
+    </div>
+    <div class="name-card name-special">
+      <div class="name-forward">Oklart</div>
+      <div class="name-arrow">↓</div>
+      <div class="name-backwards">Tält Tältare</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card card-highlight">
+      <span class="card-tag">Regelbrott</span>
+      <div class="card-text">"Lukas. Tror ej på dumma saker som tvärtomdagen."</div>
+      <div class="card-ref">FK83-KP-29112/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Filosofisk reflektion</span>
+      <div class="card-text">"Jag heter inte Tilda"</div>
+      <div class="card-ref">FK83-KP-63506/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Medicinsk förklaring</span>
+      <div class="card-text">"De är medicinskt"</div>
+      <div class="card-ref">FK83-KP-57213/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Namnpresentation</span>
+      <div class="card-text">"Alfredinte Andersfar"</div>
+      <div class="card-ref">FK83-KP-97923/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Förnamn × Efternamn</span>
+      <div class="card-text">"Mörtsrujb Togliv"</div>
+      <div class="card-ref">FK83-KP-28514/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Intressant tolkning</span>
+      <div class="card-text">"Sutnop av Grekland, inte att förväxlas med min syster Kajsa blå slem."</div>
+      <div class="card-ref">FK83-KP-65156/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Högt självförtroende</span>
+      <div class="card-text">"Deras namn (jag har lärt mig alla i förväg)"</div>
+      <div class="card-ref">FK83-KP-28938/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Inte Lovisa</span>
+      <div class="card-text">"Inte Lovisa iallafall"</div>
+      <div class="card-ref">FK83-KP-86709/2026</div>
+    </div>
+  </div>
+</div>
+<hr class="section-sep">
+
+<!-- ═══════════════════════════════ SEKTION 2: RIM ═══════════════════════════════ -->
+<div class="section" id="rim">
+  <div class="section-header">
+    <span class="section-num">Sektion II</span>
+    <span class="section-title">Rimkammaren</span>
+  </div>
+  <p class="section-intro">F5 bad provtagarna om ett rim om kakor. Nedan återges ett urval bidrag som granskningskommittén bedömer som lyriskt anmärkningsvärda, semantiskt djärva eller helt enkelt oförglömliga.</p>
+
+  <div class="featured">
+    <blockquote>I väntans tider, kakor torna upp likt enhörningar i mitt inre,
+Endast en godhjärtad frälsare med en karlsbaderlängd,
+Kan lugna mitt sinne</blockquote>
+    <cite>FK83-KP-53549/2026 · Bästa bildspråk</cite>
+  </div>
+
+  <div class="card-grid">
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Internationellt bidrag — Finska</span>
+      <div class="card-text">Pahan makuinen kakku ärsyttää yhtä paljon kuin aukeamaton takku.</div>
+      <div class="card-ref">FK83-KP-24607/2026</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Elaborerat skaldestycke · FK83-KP-28514/2026</span>
+      <div class="card-text">Kakor äter vi många på bakjour
+Dock underviker vi dem på tour
+
+Disk ett sitter en sprätt på Linköping
+Han sköter Norrköping med bravur
+Vilken tur!</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Odört i fri vers · FK83-KP-14105/2026</span>
+      <div class="card-text">Wehej!
+Åh vad gott med en liten kaka!
+Men jag tycker inte om att baka!
+Tur att det finns ett tält i Lundagård
+Med kaffe och en fin kaka, helst hård!</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Episk berättelse · FK83-KP-65156/2026</span>
+      <div class="card-text">Hej läsare mitt namn är inte Jan utan Adam Caravan, med mitt långa tåg med eller utan barn far vi fram till Gamla stan, vi lovar kakor och saft till snälla barn, när vi är framme kliver de av efter de ses de inte mer den dan.</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Kort &amp; kärnfullt</span>
+      <div class="card-text">Jag vill ha FIKA NU ANNAR BLIR DET BUUUU</div>
+      <div class="card-ref">FK83-KP-67xxx/2026</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Existentiell längtan</span>
+      <div class="card-text">Jag vill hellre vara död,
+än gå utan kaffebröd</div>
+      <div class="card-ref">FK83-KP-28938/2026</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Hot om våldshandling</span>
+      <div class="card-text">Rosor är röda violer är blå, får jag ej en kaka efter denna insatts kommer jag våldshandling att begå!</div>
+      <div class="card-ref">FK83-KP-57213/2026</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Filosofisk logik</span>
+      <div class="card-text">En kaka från från längre bort gör ingen kortare.</div>
+      <div class="card-ref">FK83-KP-51793/2026</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Koncis</span>
+      <div class="card-text">Kaka söker kaka.</div>
+      <div class="card-ref">FK83-KP-51728/2026</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Metakaka</span>
+      <div class="card-text">Kaka min kaka, du förhindrar min långa veks slaka.</div>
+      <div class="card-ref">FK83-KP-92723/2026</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Kafkaesque</span>
+      <div class="card-text">Kafka böcker får mig vilja saxa. Kaka får mig alltid rapa</div>
+      <div class="card-ref">FK83-KP-53002/2026</div>
+    </div>
+
+    <div class="card card-poem">
+      <span class="card-tag">Glutenrealism</span>
+      <div class="card-text">Kakor har mycket gluten. När jag får kakor vill jag bara gå hem.</div>
+      <div class="card-ref">Anonymt bidrag</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Lovord om penna · FK83-KP-99038/2026</span>
+      <div class="card-text">En kaka med kaffe får mig att känna mig som skata med stacke</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Seriöst anbud · FK83-KP-96187/2026</span>
+      <div class="card-text">Kaka är gott att smaka. Extra så med rump att skaka</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Kakaaaa · FK83-KP-50400/2026</span>
+      <div class="card-text">Kakaaaa, kakaaaaa, låt oss fkn baaaka! Du där borta måste skägget rakaaaa!</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Lyrisk höjdpunkt med besked · FK83-KP-56116/2026</span>
+      <div class="card-text">Att lägga min kaka i det dopp
+Ja, det är bättre än att doppa min snopp!
+Du som läser detta det vet säkert du,
+Att kakan, precis som dig, älskar jag ju ❤
+När jag äter min kaka blir jag så glad,
+Baka och smaka, gör jag varje dag</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Bred epik · FK83-KP-65xxx/2026</span>
+      <div class="card-text">Kaffe kaka, fika och bullar.
+Jag äter så mycket att jag ut från cafet rullar
+
+Jag vill ha socker och mjölk i mina kaffekopp
+Jag dricker så mycket så det ej finns något stopp.
+
+Så häll en till kopp och bjud mig på kaka
+Är du snäll så kanske du får smaka</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Slutrimmat mästerverk · FK83-KP-68xxx/2026</span>
+      <div class="card-text">Var hälsad vackra läsare
+Jag lovar att detta ej kommer bli gräsligare
+En dag på stan och en doft jag kände
+Hur härligt det än må va men då det tände
+Bageriets lampa
+Jag är ej en slampa
+Jag vill ha en kaka
+Åååååh jag tappar min haka</div>
+    </div>
+
+    <div class="card card-poem card-wide">
+      <span class="card-tag">Med dedikation · FK83-KP-97923/2026</span>
+      <div class="card-text">En kaka så god och nätt. I min mun känns du väldigt rätt. Framtida läsare och examinator. Lyd mitt råd, ät kakan, liten som stor.</div>
+    </div>
+  </div>
+</div>
+<hr class="section-sep">
+
+<!-- ═══════════════════════════════ SEKTION 3: SYNPUNKTER ═══════════════════════════════ -->
+<div class="section" id="synpunkter">
+  <div class="section-header">
+    <span class="section-num">Sektion III</span>
+    <span class="section-title">Utvalda synpunkter</span>
+  </div>
+  <p class="section-intro">F1 och F2 berörde väntetid respektive kundnöjdhet. Svaren nedan lyfts fram som antingen exceptionellt precisa, ovanligt poetiska, eller av oklar tolkning.</p>
+
+  <div class="featured">
+    <blockquote>"Tid är en definitionsfråga. Den kan uppfattas som alla möjliga tid. Jag har inte väntat — jag har längtat."</blockquote>
+    <cite>FK83-KP-36798/2026 · F1: Hur länge väntade du?</cite>
+  </div>
+
+  <div class="card-grid">
+    <div class="card card-highlight">
+      <span class="card-tag">Kafkaesque observation · F2</span>
+      <div class="card-text">"jag tycker att behandlingsprocessen borde gå snabbare, det kändes en bit kafkaesque"</div>
+      <div class="card-ref">FK83-KP-63570/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Väntetid i rymdenheter · F1</span>
+      <div class="card-text">"8 ljusår"</div>
+      <div class="card-ref">FK83-KP-34822/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Besvikelse · F2</span>
+      <div class="card-text">"Nej + fick ingen kaka eller kaffe. Mycket besviken."</div>
+      <div class="card-ref">FK83-KP-65137/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Professionell respons · F2</span>
+      <div class="card-text">"Förjävligt, men sen fick receptionisten en ordentlig avhyvling. Så det var jag"</div>
+      <div class="card-ref">FK83-KP-36071/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Pennan · F2</span>
+      <div class="card-text">"Ja + otroligt trevligt att jag fick en väldigt lång penna att skriva med! Snabb hjälp! I like!"</div>
+      <div class="card-ref">FK83-KP-99038/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Skräddarsydd kritik · F2</span>
+      <div class="card-text">"Asså helt okej ändå, tycker han med röd slips behöver sänka volymen lite"</div>
+      <div class="card-ref">FK83-KP-96514/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Humor ej uppskattad · F2</span>
+      <div class="card-text">"Nja + skrattade inte åt mina skämt"</div>
+      <div class="card-ref">FK83-KP-57213/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Disk 1 vs Disk 2 · F2</span>
+      <div class="card-text">"Nja + grabben i disk två var trevligare än han i disk 1"</div>
+      <div class="card-ref">FK83-KP-28465/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Exakt väntetid · F1</span>
+      <div class="card-text">"3 minuter 36 sekunder"</div>
+      <div class="card-ref">FK83-KP-63012/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Exakt väntetid · F1</span>
+      <div class="card-text">"Inte tillräckligt länge, men under eller i närheten av 0 minuter."</div>
+      <div class="card-ref">FK83-KP-10526/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Okulär besiktning · F2</span>
+      <div class="card-text">"de har gjort en mycket utförlig okulär besiktning på både mig och min flickvän innan vi kom in"</div>
+      <div class="card-ref">FK83-KP-65156/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Hemlöshet · F3</span>
+      <div class="card-text">"Jag är hemlös"</div>
+      <div class="card-ref">FK83-KP-44895/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Kundnöjd av rätt anledning · F2</span>
+      <div class="card-text">"Ja + kommer nog få kaka"</div>
+      <div class="card-ref">FK83-KP-10506/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Kö-estetik · F1</span>
+      <div class="card-text">"17 minuter hallå eller"</div>
+      <div class="card-ref">FK83-KP-11741/2026</div>
+    </div>
+  </div>
+</div>
+<hr class="section-sep">
+
+<!-- ═══════════════════════════════ SEKTION 4: KAFFETS URSPRUNG ═══════════════════════════════ -->
+<div class="section" id="ursprung">
+  <div class="section-header">
+    <span class="section-num">Sektion IV</span>
+    <span class="section-title">Kaffets ursprung — Okänt (A10)</span>
+  </div>
+  <p class="section-intro">F4 bad provtagarna ange kaffets ursprung. Alternativ A10 innebar "Övrigt — ange land". Svaren nedan är av geografisk osäker natur.</p>
+
+  <div class="card-grid">
+    <div class="card card-highlight">
+      <span class="card-tag">Epistemologisk invändning</span>
+      <div class="card-text">"Det finns inget vetenskapligt stöd för ett korrekt svar"</div>
+      <div class="card-ref">FK83-KP-10526/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Sekretessbelagd</span>
+      <div class="card-text">"Det har inte du med att göra"</div>
+      <div class="card-ref">FK83-KP-34506/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Pass</span>
+      <div class="card-text">"Pass"</div>
+      <div class="card-ref">FK83-KP-34822/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Historisk geografi</span>
+      <div class="card-text">"Dåvarande Abyssinien"</div>
+      <div class="card-ref">FK83-KP-79875/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Mytologisk geografi</span>
+      <div class="card-text">"Atlantis"</div>
+      <div class="card-ref">FK83-KP-71310/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Litterärt land</span>
+      <div class="card-text">"Kafka-land"</div>
+      <div class="card-ref">FK83-KP-22177/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Juridik</span>
+      <div class="card-text">"Faecis"</div>
+      <div class="card-ref">FK83-KP-10168/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Sambandsbedömning</span>
+      <div class="card-text">"Tror Sovegas kom på de först så de borde vara typ Danmark eller kassakistan"</div>
+      <div class="card-ref">FK83-KP-65156/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Zoegnizien I</span>
+      <div class="card-text">"dåvarande zoegnizien"</div>
+      <div class="card-ref">FK83-KP-47949/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Zoegnizien II</span>
+      <div class="card-text">"nuvarande zoegnizien"</div>
+      <div class="card-ref">FK83-KP-24675/2026</div>
+    </div>
+  </div>
+</div>
+<hr class="section-sep">
+
+<!-- ═══════════════════════════════ SEKTION 5: FJÄRDE ORDET ═══════════════════════════════ -->
+<div class="section" id="fjarde">
+  <div class="section-header">
+    <span class="section-num">Sektion V</span>
+    <span class="section-title">Det fjärde ordets register</span>
+  </div>
+  <p class="section-intro">F6b bad provtagaren att lägga till ett fjärde ord till tre givna K-ord. Vanligast svar: "Fika" (31 st), "Gott" (12 st). Nedan lyfts övriga bidrag som visar på bredare lexikal kreativitet.</p>
+
+  <div class="card-grid">
+    <div class="card card-wide card-highlight">
+      <span class="card-tag">Mer än ett ord</span>
+      <div class="card-text">"Fika te bulle glass"</div>
+      <div class="card-ref">FK83-KP-28514/2026</div>
+    </div>
+    <div class="card card-highlight">
+      <span class="card-tag">Otvetydig</span>
+      <div class="card-text">"Saft och bullar motherfuckaa!"</div>
+      <div class="card-ref">FK83-KP-65156/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Kryptogram</span>
+      <div class="card-text">"Unlhg juslf jakvd skmga"</div>
+      <div class="card-ref">FK83-KP-63570/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Adjektiv</span>
+      <div class="card-text">"Celestialt"</div>
+      <div class="card-ref">FK83-KP-65885/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Abstinens</span>
+      <div class="card-text">"Abstinens"</div>
+      <div class="card-ref">FK83-KP-63371/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Sörpel</span>
+      <div class="card-text">"Sörpel"</div>
+      <div class="card-ref">FK83-KP-10526/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Arbetslivet</span>
+      <div class="card-text">"Mellanchef"</div>
+      <div class="card-ref">FK83-KP-62239/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Sportlig</span>
+      <div class="card-text">"Granit Xhaka"</div>
+      <div class="card-ref">FK83-KP-51793/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Byråkratisk</span>
+      <div class="card-text">"Byråkrati"</div>
+      <div class="card-ref">FK83-KP-45813/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Smakupplevelse</span>
+      <div class="card-text">"Smakupplevelse"</div>
+      <div class="card-ref">FK83-KP-99227/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Hygge</span>
+      <div class="card-text">"Hygge"</div>
+      <div class="card-ref">FK83-KP-36798/2026</div>
+    </div>
+    <div class="card card-funny">
+      <span class="card-tag">Himmelrike</span>
+      <div class="card-text">"Himmelrike"</div>
+      <div class="card-ref">FK83-KP-83139/2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ ALLA SVAR ═══════════════════════════════ -->
+<div class="all-btn-wrap" id="alla">
+  <p style="font-size:13px;color:#888;margin-bottom:16px;letter-spacing:1px;">
+    Visar urval ovan. Klicka nedan för att visa samtliga 157 inlämnade provsvar.
+  </p>
+  <button class="btn-all" onclick="toggleAll(this)">☰ Visa alla svar</button>
+</div>
+
+<div class="all-answers" id="all-answers-div">
+  <div class="section-header" style="max-width:1100px;margin:0 auto 20px;padding:0 20px;">
+    <span class="section-num">Bilaga A</span>
+    <span class="section-title">Komplett svarsregister</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="min-width:130px">Ref</th>
+        <th style="min-width:60px">Tid</th>
+        <th>F1 Väntetid</th>
+        <th>F2 Nöjdhet</th>
+        <th>F3 Tvärtomdagen</th>
+        <th>F4 Ursprung</th>
+        <th style="min-width:200px">F5 Rim</th>
+        <th>F6a Tre ord</th>
+        <th>F6b Fjärde</th>
+      </tr>
+    </thead>
+    <tbody id="all-tbody"></tbody>
+  </table>
+</div>
+
+<footer>
+  FK83 Intern Granskningsrapport &nbsp;·&nbsp; Karneval 2026 &nbsp;·&nbsp; Utredningsenheten, Tält 20 &nbsp;·&nbsp; Lundagård<br>
+  <span style="font-size:9px;opacity:0.5;margin-top:6px;display:block;">Alla svar är underkända. Ingen kaffe serverades.</span>
+</footer>
+
+<script>
+const allData = [
+  ["FK83-KP-34755","00:22","test1","test1","test1","A5","test1","Kopp, Känslor, Karneval","test1"],
+  ["FK83-KP-28315","00:25","Uu","H","V","A4","Bj","Kompisar, Känslor, Karneval","Krke"],
+  ["FK83-KP-19859","00:32","Quizi","Quizi","QuiziQuiziQuiziQuizi","A4","QuiziQuiziQuiziQuizi","Känslor, Karneval, QuiziQuizi","Quizi"],
+  ["FK83-KP-19471","01:51","Naj","Ja","Ke","A6","Ja","Krawall, Kopp, Karneval","Kaka"],
+  ["FK83-KP-89662","02:47","A","Nja","Togliv","A10","Ok","Kompisar, Känslor, Karneval","Korv"],
+  ["FK83-KP-28354","00:51","Jj","Gh","Jj","A10","Juj","Kopp, Känslor, Karneval","Kgkfk"],
+  ["FK83-KP-12815","10:42","ingen väntan","Nja har inte fått något bemötande","Rengi","A2","Jag vill gärna smaka på examinatorns goda kaka","Kompisar, Kopp, Karneval","Koffein"],
+  ["FK83-KP-24607","09:49","8 min","Det har varit dåligt","aennil","A2","Pahan makuinen kakku ärsyttää yhtä paljon kuin aukeamaton takku.","Kompisar, Kopp, Karneval","Födelsedag"],
+  ["FK83-KP-98258","00:22","re","er","er","A5","er","Kompisar, Kopp, Känslor","we"],
+  ["FK83-KP-15687","02:49","0","Nja","Hanna typ","A9","Kakor smakor gott","Kontor, Kompisar, Karneval","Mamma"],
+  ["FK83-KP-28514","06:25","15 minuter","Mycket speciellt av den korta blonda","Mörtsrujb Togliv","A10 — Dagistan","Kakor äter vi många på bakjour\nDock underviker vi dem på tour\n\nDisk ett sitter en sprätt på Linköping\nHan sköter Norrköping med bravur\nVilken tur!","Krawall, Känslor, Boll","Fika te bulle glass"],
+  ["FK83-KP-44895","03:04","0 min","Ja + snabbt svar","Jag är hemlös","A2","Kaka rimmar på smaka","Kontor, Kompisar, Kopp","Varmt"],
+  ["FK83-KP-36071","07:10","Nolltid","Förjävligt, men sen fick receptionisten en ordentlig avhyvling. Så det var jag","Emelie sexy","A7","Om blott en kaka man fick smaka. Om än min examinator ville visa sig för mig. Kaffe.","Kontor, Känslor, Karneval","Fuktig"],
+  ["FK83-KP-71247","01:00","Fjem","Fjeme","Fjem","A6","Fjem","Kompisar, Kopp, Känslor","Hejb"],
+  ["FK83-KP-89850","02:38","Ett sekel","Nja + lite för bristande kompetens","Soptunna","A9","Smaka kaka snälla kaka","Kontor, Kopp, Känslor","Nej"],
+  ["FK83-KP-74533","05:42","Inga minuter","Nja","Tält Tältare","A10 — Stabila etiopen","Hej till läsarn och examinatorn med,\nhoppas ni får en riktigt trevlig stund nu.\nEn kaka till kaffet gör dagen lite fin,\nsärskilt när smulorna gömmer sig i ett skratt och ett grin.","Kompisar, Känslor, Karneval","Extas"],
+  ["FK83-KP-41668","05:21","Fem minuter","Ja","Nile","A9","","Kontor, Kopp, Karneval","Mumsigt"],
+  ["FK83-KP-60432","08:01","0 min","Ja / Nja / Nej + Beskrivning","Asil","A9","","Kontor, Kompisar, Kopp","Fika"],
+  ["FK83-KP-41033","05:29","Minimal tid","Nja + det känns lite krångligt","Amme","A9","","Kompisar, Kopp, Känslor","Fika"],
+  ["FK83-KP-34506","05:27","Ja","Nja","Ttim nman rä Amme","A10 — Det har inte du med att göra","","Krawall, Känslor, Kalas","Kärlek"],
+  ["FK83-KP-59952","01:59","Inte länge","Nja","Det har inte du något att göra med","A6","","Kompisar, Kopp, Känslor","Kaos"],
+  ["FK83-KP-26348","04:52","5 min","Nej. Ingen servicekänsla","Jag heter Fezoj","A10 — Indien","","Känslor, Karneval, Galenskap","Bäst"],
+  ["FK83-KP-29112","04:18","Närmare noll minuter","Damen vid disk 1 hade en viss ton i sitt bemötande","Lukas. Tror ej på dumma saker som tvärtomdagen.","A6","","Kompisar, Kopp, Känslor","Misär"],
+  ["FK83-KP-63012","05:14","3 minuter 36 sekunder","Ja","Den bäste Filip","A2","","Kontor, Kopp, Smaskigt","Fika"],
+  ["FK83-KP-30634","08:19","0","Ja jag är nöjd","Jag säger mitt namn fast tvärt om","A9","","Kontor, Kompisar, Känslor","Fika"],
+  ["FK83-KP-95740","06:03","Ingen tid","Nja + Lite otydligt","Avla","A9","","Kontor, Kopp, Karneval","Gott"],
+  ["FK83-KP-17148","06:09","9 minuter","Nja blivit runtskickad mycket","Anna","A4","","Kontor, Kompisar, Kopp","Bäst"],
+  ["FK83-KP-20716","01:54","16","Nej för svårt quiz","Anna","A7","","Kontor, Kompisar, Kopp","Mums"],
+  ["FK83-KP-77658","04:26","10min","JA","Ailerua","A2","","Kompisar, Kopp, Känslor","Mumma"],
+  ["FK83-KP-11741","02:53","17 minuter hallå eller","Nej detta är ju omöjligt","Ingeting","A10 — Jag vet inte","","Kontor, Kopp, Karneval","Ja"],
+  ["FK83-KP-40398","06:10","0 minuter.","Nja + jag är lite hungrig","Klockan Fem","A9","","Kontor, Kompisar, Känslor","Smulig"],
+  ["FK83-KP-12422","02:04","Flera timmar","Nej","Nr 5","A1","","Kontor, Krawall, Kompisar","Kaffe"],
+  ["FK83-KP-50911","02:15","Galet länge","Ja + extremt snabb hantering","Opa","A8","","Kontor, Kompisar, Kopp","Gott"],
+  ["FK83-KP-20101","02:48","3 timmar","Nej","Bert","A9","","Kontor, Krawall, Kompisar","Fika"],
+  ["FK83-KP-21821","03:45","För lång tid","Nja + cool personal","Edvin","A9","","Kopp, Känslor, Karneval","Kalas"],
+  ["FK83-KP-14105","04:28","2","Ja de har varit söta","Mr Handsome","A9","Wehej!\nÅh vad gott med en liten kaka!\nMen jag tycker inte om att baka!\nTur att det finns ett tält i Lundagård\nMed kaffe och en fin kaka, helst hård!","Kontor, Krawall, Kopp","Socker"],
+  ["FK83-KP-54229","00:43","2","Ja de har varit söta","Mr Handsome","A9","Kolasnittar är en god typ av kaka.\nDe är sena, inte raka.","Kontor, Krawall, Kopp","Socker"],
+  ["FK83-KP-53081","04:37","30 minuter","Ja","Sven","A6","Kaka är så gott\nDe är fina och så smått\nKaka är mitt mått","Kompisar, Kopp, Känslor","Smarrigt"],
+  ["FK83-KP-32783","05:05","5 min","Nja + något hård ton","Asil","A2","Jag älskar att vara i väntrummet för att få kakan i kväll kommer jag ha din mamma i mina lakan (naken)","Krawall, Kompisar, Kopp, Känslor","Kakor"],
+  ["FK83-KP-81291","05:38","Tjugo minuter","Ja","Josef","A5","Jag älskar att sitta i väntrummet för att få kakan ikväll kommer din mamma vara i mina lakan. (Naken) (Snälla godkänn mig)","Kompisar, Kopp, Känslor","Simfoni"],
+  ["FK83-KP-51728","02:54","Tjugo minuter","Ja","Felix","A5","Kaka söker kaka.","Kompisar, Kopp, Känslor","Symfoni"],
+  ["FK83-KP-92723","09:29","Ingen tid alls","Ja de var väldigt tydliga","Scott Michael","A3","Kaka min kaka, du förhindrar min långa veks slaka.","Krawall, Känslor, Livet","Fika"],
+  ["FK83-KP-60387","07:00","17min","Ja","Efternamn","A9","Som jag älskar att äta en stor kaka. En sådan man bara kan äta och äta","Kontor, Kopp, Känslor","Fika"],
+  ["FK83-KP-32345","02:20","Ett sekel","Nja + lite för bristande kompetens","Soptunna","A6","Kaka är lika gott som kompott","Kontor, Kopp, Känslor","Nej"],
+  ["FK83-KP-63506","05:40","11 minuter","Ja","Jag heter inte Tilda","A9","Kakor och kaffe\nKaffe och kaka","Kompisar, Kopp, Karneval","Gott"],
+  ["FK83-KP-60248","03:47","4","Ja","Dahn Samuel","A7","En kaka att smaka\nEj att bara bevaka\nDen i munnen vara\nSå är det bara","Kompisar, Kopp, Karneval","Svart"],
+  ["FK83-KP-21797","02:44","För länge","Nja, var är min kaka?","Svamp","A10 — Lundagård","Kaka kan man baka\nBaka är ju kul\nDet är inte jul","Kontor, Kompisar, Känslor","Mums"],
+  ["FK83-KP-96187","05:57","54 min","Ja","Oskar","A9","Kaka är gott att smaka. Extra så med rump att skaka","Kompisar, Kopp, Karneval","Smulor"],
+  ["","","","","","","Åhh vilken god kaka\nMen den får sig för en kopp maka\nEn kaka utan kopp\nÄr som en sommar utan dopp","",""],
+  ["","","","","","","Kakor har mycket gluten. När jag får kakor vill jag bara gå hem.","",""],
+  ["","","","","","","Kaka kaffe","",""],
+  ["","","","","","","Kaka baka haka kan jag kapa.","",""],
+  ["","","","","","","Kaka kaka kaka den gillar jag att baka","",""],
+  ["","","","","","","Jag gillar kaka. Men jag är inte så bra på att baka","",""],
+  ["","","","","","","Som jag vill ha en sockerkaka. Vill slicka med tungan och doppa min haka","",""],
+  ["","","","","","","Som jag älskar att få en liten kaka. En sån' man bara vill doppa och smaka.","",""],
+  ["","","","","","","Hej framtida läsare\nÄr du oxå en kakälskare? Eller kakslukare?","",""],
+  ["","","","","","","Älskar allt med kaka, utan detta kan man inte smaka","",""],
+  ["","","","","","","Kaffe är gott, men en liten kaka är godare","",""],
+  ["","","","","","","Smaka kaka snälla kaka","",""],
+  ["","","","","","","Kaffe kaka, fika och bullar.\nJag äter så mycket att jag ut från cafet rullar\n\nJag vill ha socker och mjölk i mina kaffekopp\nJag dricker så mycket så det ej finns något stopp.\n\nSå häll en till kopp och bjud mig på kaka\nÄr du snäll så kanske du får smaka","",""],
+  ["","","","","","","Som jag hade älskat kaffe, alternativt att räkna matte","",""],
+  ["","","","","","","Jag vill ha FIKA NU ANNAR BLIR DET BUUUU","",""],
+  ["","","","","","","Var hälsad vackra läsare\nJag lovar att detta ej kommer bli gräsligare\nEn dag på stan och en doft jag kände\nHur härligt det än må va men då det tände\nBageriets lampa\nJag är ej en slampa\nJag vill ha en kaka\nÅååååh jag tappar min haka","",""],
+  ["FK83-KP-53002","04:03","3 MINUTER","Naj","HANNA PETERLIN","A3","Kafka böcker får mig vilja saxa. Kaka får mig alltid rapa","Krawall, Kopp, Känslor","GOTT"],
+  ["FK83-KP-66028","02:30","Ja","Ja","Simon","A8","Kaffe och kaka","Krawall, Känslor, Karneval","Kaffe"],
+  ["FK83-KP-32202","02:04","30 minuter","Ja","Sven","A6","Som jag älskar att få en liten kaka. En sån' man bara vill doppa och smaka.","Kompisar, Kopp, Känslor","Smarrigt"],
+  ["FK83-KP-23840","07:05","78h","Otroligt kompetent personal","Loving Ellen","A9","My god en sån stor kaka, nu börjar jag nästan skaka","Kompisar, Kopp, Känslor","Grädde"],
+  ["FK83-KP-97923","10:19","Fem minuter.","Ja + trevliga och relativt flitiga arbetare.","Alfredinte Andersfar","A7","En kaka så god och nätt. I min mun känns du väldigt rätt. Framtida läsare och examinator. Lyd mitt råd, ät kakan, liten som stor.","Kopp, Känslor, Karneval","Kärlek"],
+  ["FK83-KP-47949","04:48","1 minut","Ja exemplariskt utförande av handläggaren","Fredrik ickenamn","A10 — dåvarande zoegnizien","Sju sorters kaka går sannerligen att smaka, men då ska man gå till disk nummer två.","Kontor, Kopp, Känslor","fika"],
+  ["FK83-KP-62707","04:17","15 minuter","Ja + mycket trevligt","Hjort","A2","Kaka är gott eftersom det är smått","Kopp, Känslor, Karneval","Fika"],
+  ["FK83-KP-24675","03:46","0 minuter","Ja utmärkt bemötande","Fredrik ickenamn","A10 — nuvarande zoegnizien","MYCKET SMÅ KAKOR ÄR SVÅRT ATT SMAKA NU JÄKLAR BÖRJAR KAFFET BRAKA","Kontor, Kompisar, Kopp","Koffein"],
+  ["FK83-KP-28465","05:14","Många minuter","Nja + grabben i disk två var trevligare än han i disk 1","Agneta","A6","Ytterligare en kaka. En jag gillar att baka?","Kontor, Kopp, Känslor","Varmt"],
+  ["FK83-KP-10526","15:41","Inte tillräckligt länge, men under eller i närheten av 0 minuter.","Ja/Nja/Nej + Beskrivning","Tvärtom, jag heter inte.","A10 — Det finns inget vetenskapligt stöd för ett korrekt svar","Vär halsad ECKKSAminator\nNu blir det inte kakor","Kontor, Känslor, Karneval","Sörpel"],
+  ["FK83-KP-83139","04:52","0 min","Ja","Aevs","A7","Kaka ska smaka och folk ska inte vara lata","Kontor, Kompisar, Kopp","Himmelrike"],
+  ["FK83-KP-99038","08:56","Ingen tid alls.","Ja + otroligt trevligt att jag fick en väldigt lång penna att skriva med! Snabb hjälp! I like!","Kalle karlqvist","A2","En kaka med kaffe får mig att känna mig som skata med stacke","Kompisar, Kopp, Kärlek","Omsorg"],
+  ["FK83-KP-15565","04:35","0","Ja + det har varit mycket effektivt och självklart vad det är jag ska göra.","Darnoc","A4","Må din dag bli fin och lätt,\nhär kommer en kaka, krispig och spröd, som är alldeles rätt.","Kompisar, Kopp, Karneval","Gott"],
+  ["FK83-KP-78153","06:41","Jag har inte väntat","Ja","Josephine","A2","Hopp och hej, kan man få en liten kaka säg?","Kontor, Kompisar, Kopp","Mumsigt"],
+  ["FK83-KP-60460","06:02","0 min","Ja","Siri","A9","Att äta kaka är gott, bättre jag aldrig mått.","Kontor, Kompisar, Kopp","Fika"],
+  ["FK83-KP-77765","03:28","2 min","Nja","Pulled pork johny","A2","Kakaaaa, kakaaaaa, låt oss fkn baaaka! Du där borta måste skägget rakaaaa!","Kontor, Kompisar, Känslor","Kropp o knopp"],
+  ["FK83-KP-50400","03:51","0","Nja","Nrj","A2","Kaka är raka och rakan är kakan","Kopp, Känslor, Karneval","Ja"],
+  ["FK83-KP-85197","06:54","10 minuter","Ja - väldigt kul men fruktansvärt frustrerande","Mattias Fredrik max","A10 — Turkiet","För att jag en vacker dag ska få en maka, ska jag lära mig att baka den bästa kaka","Kontor, Kopp, Känslor","Energi"],
+  ["FK83-KP-16022","03:50","0 minuter","Ja/Nja trevlig atmosfär men nummer 3 har varit lite smått konstig","Herbert","A6","Var hälsad, älskad kaka sån älskar jag att baka","Kompisar, Känslor, Karneval","Fika"],
+  ["FK83-KP-74105","07:53","Tre minuter","Ja, otroligt rak på sak och det uppskattas","Nossbocaj avoT","A7","Kakor är väldigt gott\nLifet är väldigt flott","Kompisar, Känslor, Karneval","Kärlek"],
+  ["FK83-KP-63123","06:03","20 minuter","Ja","Sundell Jessika","A9","Jag älskar en kaka och låter mig väl smaka.","Kompisar, Kopp, Karneval","Kaka"],
+  ["FK83-KP-87440","09:39","30 minuter","Ja, en spännande upplevelse.","Ave","A9","Ge mig en kaka när jag snällt vill gapa","Kontor, Kopp, Karneval","Zoegas"],
+  ["FK83-KP-22177","09:35","Noll sekunder","Ja, mycket kunniga, hjälpsamma och extremt flexibla medarbetare","Yberuf Stam","A10 — Kafka-land","Att en härlig kaka kunna få,\nfrån denna exceptionella bistro","Kontor, Kopp, Karneval","Sugen"],
+  ["FK83-KP-10168","09:11","32 minuter.","Ja + De har varit både hjälpsamma och artiga","Bokaj reteh Gaj!","A10 — Faecis","Kära läsare och examinator, ni som har koll,\njag önskar endast en liten chokladboll\nOch en kopp kaffe, om det må smaka,\ntillsammans denna delikata kaka","Kontor, Krawall, Känslor","Faecis"],
+  ["FK83-KP-80212","07:07","0 minuter","Ja + Bra struktur och bestämt bemötande.","Anitsirk","A2","Läsaren ska få, en kaka att smaka på","Kopp, Känslor, Karneval","Gott"],
+  ["FK83-KP-63725","04:02","3 minuter","Ja","Esereht","A7","Kaffe med dopp i en kaffekopp!","Kontor, Kompisar, Känslor","Ljuvligt!"],
+  ["FK83-KP-13096","04:52","46 min","Ja","Venezuela","A2","Smör och socker, mjöl och sylt\nNågot min dag hade förgyllt\nEn slurk brunt vore också bra\nDet var det jag ville ha","Kontor, Känslor, Karneval","Kafka"],
+  ["FK83-KP-63570","05:20","5h","Nja, det kändes en bit kafkaesque","Eh..Erik","A7","Ggll","Kontor, Krawall, Kompisar, Kopp, Känslor, Karneval, Islcma","Unlhg juslf jakvd skmga"],
+  ["FK83-KP-43460","02:53","0","Ja","Kalle","A2","Som jag älskar att få en liten kaka. En sån' man bara vill doppa och smaka.","Kopp, Känslor, Karneval","Rostigt bra ol"],
+  ["FK83-KP-54006","03:59","Inget, har bara studerat","Ja + nice folk","Jag har inget namn","A7","kakor vore gott, om man skulle unna sig nåt","Kompisar, Känslor, Karneval","fika"],
+  ["FK83-KP-44419","04:35","1 h","Ja + kul","Trulls","A8","Kaka ska vara raka","Kontor, Kopp, Karneval","Fika"],
+  ["FK83-KP-34817","05:37","30 min","Ja, trevlig och tillmötesgående!","Maska (det är ett slaviskt namn)","A7","Kaka liten fin och rund, smakar allt så gott i min mund","Kompisar, Känslor, Karneval","Glädje"],
+  ["FK83-KP-27566","11:22","25","Ja","Karl","A8","Om du kan baka, se till att göra en kaka. För om du inte baka så får ingen smaka","Kompisar, Kopp, Känslor","Måste"],
+  ["FK83-KP-92821","05:13","45 min","Ja","Inget","A7","Tja\nKaka är gott\nJag gillar kaka i alla storlekar\nBåde stort och smått","Kompisar, Kopp, Karneval","Fika"],
+  ["FK83-KP-12691","11:53","Ca 1 h","Ja, det har varit kallt men tydligt bemötande","Nelle","A2","Hej, du som är relevant detta blev genant låt oss lösa det genom att smaka på en söt kaka","Kontor, Känslor, Karneval","Cafe"],
+  ["FK83-KP-62462","03:00","Kanske 25 minuter?? Vet inte","Ja + professionellt bemötande","Berit","A4","Mycket ska man i livet smaka\nMen inget är lika gott som min kaka","Kontor, Kompisar, Kopp","Fika!!!"],
+  ["FK83-KP-30501","03:08","35 min","Ja","Johan","A4","Kaka baka haka","Krawall, Kopp, Känslor","Paus"],
+  ["FK83-KP-89770","03:28","30 min","Ja","Lovisa","A2","?","Kontor, Kompisar, Kopp","Fika"],
+  ["FK83-KP-19800","08:34","20 min","Ja än så länge","Nakenfis","A5","Ibland önskar jag att jag kunde baka, men nej idag får jag unna mig med att köpa en kaffe och kaka.","Kontor, Kompisar, Pension","Mormor"],
+  ["FK83-KP-94000","03:47","40 min","Ja","Kanelbulle","A4","Kan man få en kaka som ni har så väl kan baka","Kontor, Kopp, Känslor","Aroma"],
+  ["FK83-KP-27826","06:02","20 minuter","Ja, trevliga människor","Millie","A2","Kakor kakor kakor","Kompisar, Kopp, Känslor","Beskt"],
+  ["FK83-KP-48802","05:43","20minuter","Ja","Oscar","A8","En kaka är allt jag vill ha, oavsett vad det är för da'.","Kontor, Kompisar, Känslor","Succé"],
+  ["FK83-KP-56116","07:27","20","Ja\nAlla är otroliga!","Mr Worldwide","A9","Att lägga min kaka i det dopp\nJa, det är bättre än att doppa min snopp!\nDu som läser detta det vet säkert du,\nAtt kakan, precis som dig, älskar jag ju <3\nNär jag äter min kaka blir jag så glad,\nBaka och smaka, gör jag varje dag","Kopp, Känslor, Karneval","Kropp"],
+  ["FK83-KP-94158","03:24","25 min","Jaaaa! Så snygg och trevlig!","Renya","A2","kom och smaka på min saftiga kaka","Kompisar, Kopp, Känslor","Himmeln"],
+  ["FK83-KP-37407","08:39","SÅÅÅÅ LÄNGE","Ja","amabo kcarab","A2","Kakor kakor! Alltid slår det rårakor. :)","Kompisar, Kopp, Känslor","Tantigt"],
+  ["FK83-KP-64906","04:52","10 minuter","Ja","Annah","A2","Jag älskar kolakakor, kom och ta av mina träningsskor.","Kontor, Kopp, Känslor","Svart"],
+  ["FK83-KP-24471","05:18","15 min","Ja","Mårten","A9","När jag äter en hallongrotta, vill jag inte spotta","Kontor, Kompisar, Kopp","Fika"],
+  ["FK83-KP-24001","06:19","10 minuter","Ja","Yllen","A7","Hej jag är en kaka som du inte får smaka om du inte kan baka","Kontor, Kompisar, Kopp","Fika"],
+  ["FK83-KP-24086","06:44","15 minuter ungefär","Ja","Renart älgssson","A4","Som jag älskar dig utan måtta. Jag älskar dig hallon grotta.","Kontor, Kopp, Känslor","Spröd"],
+  ["FK83-KP-65885","05:34","Typ 15 min","Ja + mycket trevlig och ger bra svar på våra frågor","Älg","A8","Kaffe och kaka i all ära, lundakarnevalens tält är det som får det att bära","Känslor, Karneval, Smakexplosion","Celestialt"],
+  ["FK83-KP-17110","06:40","20 min","Ja + mycket trevlig herre i kön. Han bjöd dessvärre ej på kaffe och kaka","Rakso","A10 — Etiopien","Kaka kan baka, smaka men tyvärr ej raka. En hake är att man ej kan lägga in den i lake","Kontor, Kompisar, Kopp","Bulle"],
+  ["FK83-KP-57213","11:35","30 min","Nja + skrattade inte åt mina skämt","De är medicinskt","A4","Rosor är röda violer är blå, får jag ej en kaka efter denna insatts kommer jag våldshandling att begå!","Kontor, Kompisar, Kopp","Java!"],
+  ["FK83-KP-28348","04:26","30min","Ja,","Gunnel","A9","En kaka på ett fat,\nÄr för själen ren mat.","Kontor, Kompisar, Kopp","Fika"],
+  ["FK83-KP-36798","07:23","Tid är en definitionsfråga. Den kan uppfattas som alla möjliga tid. Jag har inte väntat jag har längtat.","Ja, väldigt nöjd. Trevligt & kaffeligt","Adlihtam","A2","Kage mej sej dej","Kompisar, Kopp, Känslor","Hygge"],
+  ["FK83-KP-33911","07:48","0 min","Ja trevligt bemötande","Alicia","A4","Baka liten kaka","Kompisar, Känslor, Karneval","Karusell"],
+  ["FK83-KP-51793","05:37","26 minuter","Jajamen","Kram","A10 — Etiopien","En kaka från från längre bort gör ingen kortare.","Kontor, Kompisar, Känslor","Granit Xhaka"],
+  ["FK83-KP-71310","06:00","30 min","Ja","Asle","A10 — Atlantis","Kaffe o kaka varje dag, vare liten jag tag","Kontor, Känslor, Karneval","Känslor"],
+  ["FK83-KP-52841","06:11","20","Ja","Aneleh","A8","Kaka kaka på himlen blå. En sådan vill jag få.","Krawall, Kompisar, Karneval","Knaprig"],
+  ["FK83-KP-11513","06:02","20 min","Ja","Acissej","A8","Jag gillar att baka, speciellt en kaka","Kopp, Känslor, Karneval","Kärlek"],
+  ["FK83-KP-63371","06:26","20min","Ja","Asle","A7","Godaste kakan får en att tappa hakan","Kompisar, Kopp, Karneval","Abstinens"],
+  ["FK83-KP-10467","06:52","Tjugo minuter","Ja","Ailuj","A7","Jag älskar kaka, speciellt när jag får välja och vraka!","Kompisar, Kopp, Karneval","Kul"],
+  ["FK83-KP-13878","16:58","25 min och fortsätter","Nja, inte mött någon hittills vilket gör det svårt att bedöma","Pelle Jansson","A5","Påtå av kaffe och kaka, med en supp ska jag baka.\nStora lass, i all hast, så att alla får smaka min parad glass.","Kontor, Kopp, Kalas","Fika"],
+  ["FK83-KP-45813","04:41","Typ 20 minuter","Ja, väldigt trevligt","Jonathan","A9","Kaka kaka, jag gillar att baka","Kontor, Kompisar, Karneval","Byråkrati"],
+  ["FK83-KP-86709","06:28","35","Ja","Inte Lovisa iallafall","A9","Du kom till mig som en dröm,\nBara lite vanilla och med en frasig personlighet","Kontor, Kompisar, Kopp","Nödvändighet"],
+  ["FK83-KP-24092","08:08","Ungefär 30 minuter, står fortfarande i kö…","Ja det kan man väl säga","Ella inte heter jag (jag skrev bakofram)","A5","Hej på er, du ska vi se\nKakor kakor det ska vi smaka\nSe på dina skor de vill inte skapa\nSkapa vad jo, inte en till sko\nEn kopp kaffe skulle inte vara dåligt\nTyvärr får vi säga att tälten var rolig","Kompisar, Kopp, Karneval","Mättande"],
+  ["FK83-KP-70176","09:25","30 min","Ja","Your Mama","A7","Hej läsare! Kul att just du ville läsa mitt kakrim.\n\nEn liten eller stor kaka, spelar ingen roll för den vill jag smaka","Kontor, Kopp, Gott","Kaga"],
+  ["FK83-KP-18923","11:01","40 hittills","Bra! Han fråga om vi gjort quiz.","Sven Svensson!","A9","Kan jag få smaka på din kaka? Eller bör vi bara baka?","Kontor, Kompisar, Kopp","Kantinen"],
+  ["FK83-KP-20805","10:17","25 minuter","Ja. Mycket trevlig ung man tog emot vid tältet.","Olle","A9","Kaka, smaka med min lilla maka.","Kontor, Kompisar, Kopp","Gott"],
+  ["FK83-KP-53549","13:19","25 minuter.","Ja, pojken log och såg allmänt glad ut.","Kim Butter","A3","I väntans tider, kakor torna upp likt enhörningar i mitt inre,\nEndast en godhjärtad frälsare med en karlsbaderlängd,\nKan lugna mitt sinne","Kompisar, Känslor, Karneval","Fika"],
+  ["FK83-KP-65156","13:54","45min","Ja, de har gjort en mycket utförlig okulär besiktning på både mig och min flickvän innan vi kom in,","Sutnop av Grekland, inte att förväxlas med min syster Kajsa blå slem.","A10 — Tror Sovegas kom på de först...","Hej läsare mitt namn är inte Jan utan Adam Caravan, med mitt långa tåg med eller utan barn far vi fram till Gamla stan, vi lovar kakor och saft till snälla barn, när vi är framme kliver de av efter de ses de inte mer den dan.","Kontor, Kopp, Karneval","Saft och bullar motherfuckaa!"],
+  ["FK83-KP-52658","07:14","30 min","Ja, Helt otroligt nöjd! Ett kunskapstest, stress och lite nervös, men wow vad pepp jag blev istället","Lotti, råkade vara så hehe","A2","Kaka, raka, laka. Det är gott men rimmar inte så flott. Tack och hej, hoppas du överstår detta hejdundrande wehej","Kontor, Kopp, Känslor","Kommunen"],
+  ["FK83-KP-54000","09:28","30","Ja, toppentrevligt och spänd på vad som komma skall!","ecila","A8","En kaka vill jag i min mun stoppa,\nFörst måste den sluta droppa\nInnan dess in i ugn,\n200 grader du kan vara lugn\nBakas ska den också göra,\nKnåda tills mina armar är möra","Kontor, Kompisar, Kopp","Kafka"],
+  ["FK83-KP-34822","02:57","8 ljusår","Kanske","1942","A10 — Pass","Kakor är gott\nJag tycker om kakor\nKakor räddar världen","Kontor, Kompisar, Kopp","Kuk"],
+  ["FK83-KP-62239","08:48","30 minuter","Ja, kaffet var rykande färskt","Bertil banan","A8","Kakor smakar så smarr. Däremot vill jag inte äta någon barr","Krawall, Känslor, Bränsle","Mellanchef"],
+  ["FK83-KP-12213","08:51","20 minuter?","Ja mycket leende:) bra stämning i bakgrunden","Mitt vanligt namn :)","A9","En kaka med smulor och knäckigt språng,\ngör fikapausen både mjuk och lång.","Kompisar, Känslor, Karneval","Familj"],
+  ["FK83-KP-41164","06:52","60m","Nja, de va trevliga typ","Lime","A9","Bananer äro ej raka dock cirkulär är en kaka, mums","Kompisar, Kopp, Känslor","Kafka"],
+  ["FK83-KP-13347","06:35","Inte så länge","Nja + dom va helt okej, kollade lite konstigt","Död","A7","Självklart gillar man kaka, det är nått man alltid borde ge till min maka","Krawall, Kopp, Karneval","Dunder"],
+  ["FK83-KP-96514","05:32","30minisch","Asså helt okej ändå, tycker han med röd slips behöver sänka volymen lite","Jakob Fureby","A10 — Typ Eslöv kanske?","Hej kära läsare, en kaka är gott att äta viktigt när man tuggar är att hålla läpparna täta","Kontor, Kopp, Känslor","Inteäckligt"],
+  ["FK83-KP-30242","08:14","0 min","Nja + blev papperslös","Ohy Hu","A4","Jag längtar efter dig kaka, jag vill så gärna dig smaka. Min lärare är snäll och jag hör sällan gnäll","Kompisar, Kopp, Känslor","Livet"],
+  ["FK83-KP-57571","04:39","För lite","Ja + snäll och tydlig","Mitt namn baklänges","A4","Tänk att baka en kaka, den vill jag smaka","Kontor, Kompisar, Kopp","Fika"],
+  ["FK83-KP-28938","05:47","16 minuter","Ja","Deras namn (jag har lärt mig alla i förväg)","A7","Jag vill hellre vara död, än gå utan kaffebröd","Kopp, Känslor, Karneval, Krubb","Kalasgott"],
+  ["FK83-KP-10506","05:02","45 min","Ja + kommer nog få kaka","Ture Sjögren","A2","Jag gillar kaka. Hoppas du gillar kaka","Kontor, Kopp, Karneval","Gott"],
+  ["FK83-KP-79875","08:51","40 minuter","Ja + proffesionelt och rakt bemötande","Jönsson","A10 — Dåvarande Abyssinien","Dem ljuvaste kakorna är från sammarkand. Där smaken är som dunen från en and","Kompisar, Känslor, Karneval","Gemytligt"],
+  ["FK83-KP-95831","03:46","5 minuter","Ja + väldigt tydlig personal","Linnea Heyde","A9","Hej alla som examinerar och läser\nHär kommer något gott som man äter","Kompisar, Kopp, Känslor","Gott"],
+  ["FK83-KP-12181","06:19","2 minuter","Nja","Sara","A7","Kakor är goda. Såna är kloka.","Kompisar, Kopp, Karneval","Karneval"],
+  ["FK83-KP-99283","05:19","2 minuter","Ja, JÄTTENÖJD, jag älskar mitt bemötande jag fått","Naitsabes","A9","Hej min lärare,\nSom jag nu finner kärare.\nKakor är det bästa jag vet,\nOch skulle behålla dem alla i magen (om man inte sket).","Krawall, Kopp, Känslor","Mysk"],
+  ["FK83-KP-99227","08:54","0 min","Ja, personalen har varit jätte trevliga","Albin","A9","En kaka är","Kontor, Kompisar, Kopp","Smakupplevelse"],
+  ["FK83-KP-51644","11:03","10 min","Ja. Så här långt har alla varit trevliga.","ENEL","A2","En kaka är smarrig och god\nKaffe smaskens med\nInför examen hälsar jag med mod\nDen kommer att fixas som bara det…","Kontor, Kompisar, Känslor","Tre"],
+  ["FK83-KP-80862","04:28","10 min fick gå förre i kön","Ja + super trevligt fick en bild på domkyrkan","Ture","A9","Kakor smakar bäst i köket,\nsärskilt när de nyss är stöket.\nChoklad och smulor på ett fat,\nförsvinner snabbt — ett sött format.","Kontor, Kopp, Känslor","Trevligt"],
+  ["FK83-KP-65137","04:38","Typ en kvart","Nej + fick ingen kaka eller kaffe. Mycket besviken.","Mr. Smuts","A9","Hej! Kaka får man smaka om man baka.","Kontor, Kompisar, Känslor","Vilgot"],
+];
+
+function toggleAll(btn) {
+  const div = document.getElementById('all-answers-div');
+  const isOpen = div.classList.toggle('open');
+  btn.textContent = isOpen ? '✕ Dölj alla svar' : '☰ Visa alla svar';
+  if (isOpen && document.getElementById('all-tbody').childElementCount === 0) {
+    buildTable();
+  }
+}
+
+function buildTable() {
+  const tbody = document.getElementById('all-tbody');
+  allData.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="ref-cell">${row[0] || '—'}</td>
+      <td style="font-family:monospace;white-space:nowrap">${row[1] || '—'}</td>
+      <td>${esc(row[2])}</td>
+      <td>${esc(row[3])}</td>
+      <td>${esc(row[4])}</td>
+      <td>${esc(row[5])}</td>
+      <td class="poem">${esc(row[6])}</td>
+      <td>${esc(row[7])}</td>
+      <td>${esc(row[8])}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function esc(s) {
+  if (!s) return '—';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>
