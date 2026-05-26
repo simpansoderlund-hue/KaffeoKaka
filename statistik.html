@@ -13,18 +13,12 @@
     --ink: #2c1810;
     --light: #faf8f3;
     --accent: #4a7a5a;
+    --pale: #e8e2d8;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--pale); font-family: 'Times New Roman', serif; color: var(--ink); }
 
-  body {
-    background: #e8e2d8;
-    font-family: 'Times New Roman', serif;
-    color: var(--ink);
-    min-height: 100vh;
-  }
-
-  /* ─── COVER PAGE ─── */
+  /* ── COVER ── */
   .cover {
     background: var(--navy);
     color: var(--cream);
@@ -36,369 +30,171 @@
   .cover::before {
     content: '';
     position: absolute; inset: 0;
-    background: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 40px,
-      rgba(255,255,255,0.02) 40px,
-      rgba(255,255,255,0.02) 41px
-    );
+    background: repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,0.02) 40px,rgba(255,255,255,0.02) 41px);
   }
-  .cover-label {
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 18px;
-  }
-  .cover h1 {
-    font-size: clamp(22px, 5vw, 42px);
-    font-weight: bold;
-    line-height: 1.2;
-    margin-bottom: 10px;
-  }
-  .cover .subtitle {
-    font-size: 14px;
-    color: #aac;
-    letter-spacing: 1px;
-    margin-bottom: 40px;
-  }
-  .cover-stats {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-  }
-  .stat-box {
-    text-align: center;
-  }
-  .stat-num {
-    font-size: 42px;
-    font-weight: bold;
-    color: var(--gold);
-    display: block;
-    line-height: 1;
-  }
-  .stat-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #99aabb;
-    margin-top: 4px;
-  }
+  .cover-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .cover h1 { font-size: clamp(22px,5vw,42px); font-weight: bold; line-height: 1.2; margin-bottom: 10px; }
+  .cover .subtitle { font-size: 14px; color: #aac; letter-spacing: 1px; margin-bottom: 40px; }
+  .cover-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 30px; }
+  .stat-box { text-align: center; }
+  .stat-num { font-size: 42px; font-weight: bold; color: var(--gold); display: block; line-height: 1; }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #99aabb; margin-top: 4px; }
   .cover-stamp {
-    display: inline-block;
-    border: 3px solid var(--red);
-    color: var(--red);
-    padding: 6px 20px;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    transform: rotate(-2deg);
-    margin-top: 40px;
-    opacity: 0.85;
+    display: inline-block; border: 3px solid var(--red); color: var(--red);
+    padding: 6px 20px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    transform: rotate(-2deg); margin-top: 40px; opacity: 0.85;
   }
 
-  /* ─── TOC NAV ─── */
+  /* ── NAV ── */
   .toc {
-    background: var(--navy);
-    border-top: 1px solid #2e3f54;
-    padding: 16px 20px;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    background: var(--navy); border-top: 1px solid #2e3f54;
+    padding: 14px 20px; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 100;
   }
   .toc a {
-    color: #99aabb;
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    border: 1px solid #2e3f54;
-    border-radius: 2px;
-    transition: all 0.2s;
+    color: #99aabb; text-decoration: none; font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 5px 12px; border: 1px solid #2e3f54; border-radius: 2px; transition: all 0.2s;
   }
-  .toc a:hover {
-    color: var(--cream);
-    border-color: var(--gold);
-    background: rgba(201,168,76,0.1);
-  }
+  .toc a:hover { color: var(--cream); border-color: var(--gold); background: rgba(201,168,76,0.1); }
 
-  /* ─── SECTIONS ─── */
-  .section {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 50px 20px 20px;
-  }
-  .section-header {
-    border-bottom: 2px solid var(--navy);
-    padding-bottom: 12px;
-    margin-bottom: 30px;
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-  }
-  .section-num {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--red);
-    text-transform: uppercase;
-    font-weight: bold;
-  }
-  .section-title {
-    font-size: clamp(18px, 3vw, 26px);
-    font-weight: bold;
-    color: var(--navy);
-  }
-  .section-intro {
-    font-size: 14px;
-    color: #555;
-    font-style: italic;
-    margin-bottom: 24px;
-    border-left: 3px solid var(--gold);
-    padding-left: 12px;
-  }
+  /* ── SHARED SECTION ── */
+  .section { max-width: 900px; margin: 0 auto; padding: 50px 20px 20px; }
+  .section-header { border-bottom: 2px solid var(--navy); padding-bottom: 12px; margin-bottom: 30px; display: flex; align-items: baseline; gap: 14px; }
+  .section-num { font-size: 11px; letter-spacing: 3px; color: var(--red); text-transform: uppercase; font-weight: bold; }
+  .section-title { font-size: clamp(18px,3vw,26px); font-weight: bold; color: var(--navy); }
+  .section-intro { font-size: 14px; color: #555; font-style: italic; margin-bottom: 24px; border-left: 3px solid var(--gold); padding-left: 12px; }
+  .section-sep { max-width: 900px; margin: 10px auto 0; border: none; border-top: 1px dashed #c8c0b0; }
 
-  /* ─── CARDS ─── */
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-    margin-bottom: 16px;
-  }
+  /* ── CARDS ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .card {
-    background: var(--light);
-    border: 1px solid #d4cfc7;
-    border-radius: 2px;
-    padding: 18px 16px;
-    position: relative;
-    box-shadow: 2px 3px 8px rgba(0,0,0,0.07);
-    transition: transform 0.15s, box-shadow 0.15s;
+    background: var(--light); border: 1px solid #d4cfc7; border-radius: 2px; padding: 18px 16px;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.07); transition: transform 0.15s, box-shadow 0.15s;
   }
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 3px 6px 16px rgba(0,0,0,0.12);
-  }
-  .card-tag {
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--red);
-    font-weight: bold;
-    margin-bottom: 8px;
-    display: block;
-  }
-  .card-text {
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ink);
-  }
-  .card-ref {
-    font-size: 10px;
-    color: #999;
-    margin-top: 10px;
-    font-family: monospace;
-  }
-  .card.card-wide {
-    grid-column: 1 / -1;
-  }
-  .card.card-poem {
-    background: #fffdf5;
-    border-left: 3px solid var(--gold);
-  }
-  .card.card-poem .card-text {
-    white-space: pre-line;
-    font-style: italic;
-  }
-  .card.card-highlight {
-    background: #fff8f8;
-    border-left: 3px solid var(--red);
-  }
-  .card.card-funny {
-    background: #f5fff8;
-    border-left: 3px solid var(--accent);
-  }
+  .card:hover { transform: translateY(-2px); box-shadow: 3px 6px 16px rgba(0,0,0,0.12); }
+  .card-tag { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); font-weight: bold; margin-bottom: 8px; display: block; }
+  .card-text { font-size: 15px; line-height: 1.55; }
+  .card-ref { font-size: 10px; color: #999; margin-top: 10px; font-family: monospace; }
+  .card.card-wide { grid-column: 1 / -1; }
+  .card.card-poem { background: #fffdf5; border-left: 3px solid var(--gold); }
+  .card.card-poem .card-text { white-space: pre-line; font-style: italic; }
+  .card.card-highlight { background: #fff8f8; border-left: 3px solid var(--red); }
+  .card.card-funny { background: #f5fff8; border-left: 3px solid var(--accent); }
 
-  /* ─── FEATURED QUOTE ─── */
+  /* ── FEATURED QUOTE ── */
   .featured {
-    background: var(--navy);
-    color: var(--cream);
-    padding: 36px 40px;
-    border-radius: 3px;
-    margin: 24px 0;
-    position: relative;
-    overflow: hidden;
+    background: var(--navy); color: var(--cream); padding: 36px 40px; border-radius: 3px; margin: 24px 0; position: relative; overflow: hidden;
   }
-  .featured::before {
-    content: '❝';
-    font-size: 80px;
-    position: absolute;
-    top: -10px; left: 10px;
-    opacity: 0.1;
-    font-family: serif;
-  }
-  .featured blockquote {
-    font-size: clamp(16px, 2.5vw, 22px);
-    line-height: 1.5;
-    font-style: italic;
-    position: relative;
-    z-index: 1;
-  }
-  .featured cite {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-top: 12px;
-    font-style: normal;
-  }
+  .featured::before { content: '❝'; font-size: 80px; position: absolute; top: -10px; left: 10px; opacity: 0.1; font-family: serif; }
+  .featured blockquote { font-size: clamp(16px,2.5vw,22px); line-height: 1.5; font-style: italic; position: relative; z-index: 1; }
+  .featured cite { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-top: 12px; font-style: normal; }
 
-  /* ─── BACKWARDS NAMES TABLE ─── */
-  .names-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
-  }
+  /* ── NAMES ── */
+  .names-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
   .name-card {
-    background: var(--light);
-    border: 1px solid #d4cfc7;
-    padding: 14px;
-    text-align: center;
-    box-shadow: 1px 2px 5px rgba(0,0,0,0.06);
-    transition: transform 0.15s;
+    background: var(--light); border: 1px solid #d4cfc7; padding: 14px; text-align: center;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.06); transition: transform 0.15s;
   }
   .name-card:hover { transform: scale(1.03); }
-  .name-forward {
-    font-size: 13px;
-    color: #888;
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-  }
+  .name-forward { font-size: 13px; color: #888; letter-spacing: 1px; margin-bottom: 4px; }
   .name-arrow { color: var(--gold); font-size: 16px; margin: 2px 0; }
-  .name-backwards {
-    font-size: 17px;
-    font-weight: bold;
-    color: var(--navy);
-    font-family: monospace;
-  }
-  .name-special {
-    background: #fff8f0;
-    border: 1px solid var(--gold);
-  }
+  .name-backwards { font-size: 17px; font-weight: bold; color: var(--navy); font-family: monospace; }
+  .name-special { background: #fff8f0; border: 1px solid var(--gold); }
 
-  /* ─── DIVIDER ─── */
-  .divider {
-    text-align: center;
-    margin: 30px 0;
-    color: #bbb;
-    font-size: 13px;
-    letter-spacing: 4px;
-  }
+  /* ════════════════════════════════
+     HIGHLIGHTS SECTION
+  ════════════════════════════════ */
+  .highlights-wrap { background: #fff; border-top: 4px solid var(--gold); border-bottom: 4px solid var(--gold); }
+  .highlights-inner { max-width: 960px; margin: 0 auto; padding: 50px 20px; }
+  .hl-header { text-align: center; margin-bottom: 40px; }
+  .hl-eyebrow { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--red); font-weight: bold; display: block; margin-bottom: 8px; }
+  .hl-title { font-size: clamp(24px,4vw,38px); font-weight: bold; color: var(--navy); }
+  .hl-subtitle { font-size: 14px; color: #888; margin-top: 8px; font-style: italic; }
 
-  /* ─── "VISA ALLA" SECTION ─── */
-  .all-btn-wrap {
-    text-align: center;
-    padding: 40px 20px 20px;
+  /* Award cards */
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px; }
+  .award-card {
+    background: var(--navy); color: var(--cream); padding: 24px 20px; border-radius: 3px;
+    text-align: center; position: relative; overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18); transition: transform 0.2s;
   }
+  .award-card:hover { transform: translateY(-3px); }
+  .award-card::before { content: ''; position: absolute; bottom: -20px; right: -20px; width: 80px; height: 80px; background: rgba(255,255,255,0.04); border-radius: 50%; }
+  .award-emoji { font-size: 34px; display: block; margin-bottom: 10px; }
+  .award-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; }
+  .award-quote { font-size: 14px; line-height: 1.5; font-style: italic; color: #dde; }
+  .award-ref { font-size: 10px; color: #556; margin-top: 10px; font-family: monospace; }
+
+  /* Stat ribbon */
+  .stat-ribbon { display: flex; gap: 0; margin: 30px 0; border: 1px solid #d4cfc7; overflow: hidden; border-radius: 3px; }
+  .stat-cell { flex: 1; padding: 18px 14px; text-align: center; border-right: 1px solid #d4cfc7; background: var(--light); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell .big { font-size: 28px; font-weight: bold; color: var(--navy); display: block; line-height: 1; }
+  .stat-cell .lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-top: 6px; display: block; }
+  .stat-cell .sub { font-size: 11px; color: #aaa; margin-top: 3px; font-style: italic; }
+
+  /* Fika bar */
+  .fika-section { margin: 30px 0; }
+  .fika-title { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); font-weight: bold; margin-bottom: 14px; }
+  .fika-bars { display: flex; flex-direction: column; gap: 7px; }
+  .fika-row { display: flex; align-items: center; gap: 10px; }
+  .fika-word { font-size: 13px; min-width: 110px; text-align: right; color: var(--ink); font-family: monospace; }
+  .fika-bar-wrap { flex: 1; background: #e8e2d8; height: 22px; border-radius: 1px; overflow: hidden; }
+  .fika-bar { height: 100%; background: var(--navy); border-radius: 1px; display: flex; align-items: center; padding-left: 8px; transition: width 0.6s ease; }
+  .fika-bar.gold { background: var(--gold); }
+  .fika-count { font-size: 12px; color: var(--cream); font-weight: bold; white-space: nowrap; }
+  .fika-count.dark { color: var(--ink); }
+
+  /* Observation box */
+  .obs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .obs-card {
+    background: var(--light); border: 1px solid #d4cfc7; padding: 18px; border-radius: 2px;
+    box-shadow: 1px 2px 6px rgba(0,0,0,0.06);
+  }
+  .obs-icon { font-size: 22px; margin-bottom: 8px; }
+  .obs-heading { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; color: var(--navy); margin-bottom: 8px; }
+  .obs-body { font-size: 14px; line-height: 1.55; color: #444; }
+  .obs-body em { font-style: italic; color: var(--red); }
+  .escalation { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .esc-pill { background: var(--navy); color: var(--cream); font-size: 11px; padding: 3px 8px; border-radius: 2px; font-family: monospace; }
+  .esc-arrow { color: var(--red); font-size: 16px; }
+
+  /* ── VISA ALLA ── */
+  .all-btn-wrap { text-align: center; padding: 40px 20px 20px; }
   .btn-all {
-    background: transparent;
-    border: 2px solid var(--navy);
-    color: var(--navy);
-    padding: 12px 36px;
-    font-family: 'Times New Roman', serif;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
+    background: transparent; border: 2px solid var(--navy); color: var(--navy);
+    padding: 12px 36px; font-family: 'Times New Roman', serif; font-size: 13px;
+    letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
   }
-  .btn-all:hover {
-    background: var(--navy);
-    color: var(--cream);
-  }
-
-  .all-answers {
-    display: none;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px;
-  }
+  .btn-all:hover { background: var(--navy); color: var(--cream); }
+  .all-answers { display: none; max-width: 1100px; margin: 0 auto; padding: 20px; }
   .all-answers.open { display: block; }
-
-  .all-answers table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-    background: white;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-  }
-  .all-answers thead {
-    background: var(--navy);
-    color: var(--cream);
-    position: sticky;
-    top: 48px;
-  }
-  .all-answers th {
-    padding: 10px 8px;
-    text-align: left;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: bold;
-    border-right: 1px solid #2e3f54;
-  }
-  .all-answers td {
-    padding: 9px 8px;
-    border-bottom: 1px solid #ece8e0;
-    vertical-align: top;
-    line-height: 1.4;
-    border-right: 1px solid #e8e4dc;
-  }
+  .all-answers table { width: 100%; border-collapse: collapse; font-size: 12px; background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+  .all-answers thead { background: var(--navy); color: var(--cream); position: sticky; top: 48px; }
+  .all-answers th { padding: 10px 8px; text-align: left; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; border-right: 1px solid #2e3f54; }
+  .all-answers td { padding: 9px 8px; border-bottom: 1px solid #ece8e0; vertical-align: top; line-height: 1.4; border-right: 1px solid #e8e4dc; }
   .all-answers tr:nth-child(even) td { background: #faf8f5; }
   .all-answers tr:hover td { background: #f0ede5; }
   .all-answers td.poem { font-style: italic; white-space: pre-line; }
   .ref-cell { font-family: monospace; font-size: 10px; color: #888; white-space: nowrap; }
 
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--navy);
-    color: #556677;
-    text-align: center;
-    padding: 30px 20px;
-    margin-top: 60px;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
+  footer { background: var(--navy); color: #556677; text-align: center; padding: 30px 20px; margin-top: 60px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
 
-  /* ─── SEPARATOR ─── */
-  .section-sep {
-    max-width: 900px;
-    margin: 0 auto;
-    border: none;
-    border-top: 1px dashed #c8c0b0;
-    margin-top: 10px;
-  }
-
-  @media (max-width: 600px) {
-    .card-grid { grid-template-columns: 1fr; }
+  @media (max-width: 650px) {
+    .awards-grid { grid-template-columns: 1fr 1fr; }
+    .obs-grid { grid-template-columns: 1fr; }
+    .stat-ribbon { flex-wrap: wrap; }
+    .stat-cell { flex: 1 1 40%; border-bottom: 1px solid #d4cfc7; }
     .names-grid { grid-template-columns: 1fr 1fr; }
-    .cover-stats { gap: 24px; }
+    .card-grid { grid-template-columns: 1fr; }
     .featured { padding: 24px 20px; }
+    .fika-word { min-width: 80px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════ COVER ═══════════════════════════════ -->
+<!-- ══════════ COVER ══════════ -->
 <div class="cover">
   <div class="cover-label">Utredningsenheten · Tält 20 · Lundagård</div>
   <h1>FK83 — Intern Granskningsrapport<br>Karneval 2026</h1>
@@ -407,159 +203,251 @@
     <div class="stat-box"><span class="stat-num">157</span><span class="stat-label">Inlämnade provsvar</span></div>
     <div class="stat-box"><span class="stat-num">0</span><span class="stat-label">Godkända</span></div>
     <div class="stat-box"><span class="stat-num">157</span><span class="stat-label">Underkända</span></div>
-    <div class="stat-box"><span class="stat-num">∞</span><span class="stat-label">Kvalitet på rim</span></div>
+    <div class="stat-box"><span class="stat-num">∞</span><span class="stat-label">Rimlighet</span></div>
   </div>
   <div class="cover-stamp">Konfidentiellt — Internt bruk</div>
 </div>
 
-<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<!-- ══════════ NAV ══════════ -->
 <nav class="toc">
+  <a href="#highlights">Highlights</a>
   <a href="#baklanges">Tvärtomdagen</a>
   <a href="#rim">Rimkammaren</a>
   <a href="#synpunkter">Synpunkter</a>
-  <a href="#ursprung">Kaffetursprung</a>
+  <a href="#ursprung">Kaffeursprung</a>
   <a href="#fjarde">Fjärde ordet</a>
   <a href="#alla">Alla svar</a>
 </nav>
 
-<!-- ═══════════════════════════════ SEKTION 1: TVÄRTOMDAGEN ═══════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     HIGHLIGHTS
+══════════════════════════════════════════ -->
+<div class="highlights-wrap" id="highlights">
+<div class="highlights-inner">
+
+  <div class="hl-header">
+    <span class="hl-eyebrow">Redaktionens urval</span>
+    <div class="hl-title">Årets Höjdpunkter</div>
+  </div>
+
+  <!-- AWARD CARDS -->
+  <div class="awards-grid">
+    <div class="award-card">
+      <span class="award-emoji">🏆</span>
+      <span class="award-title">Årets Rim</span>
+      <div class="award-quote">"I väntans tider, kakor torna upp likt enhörningar i mitt inre, Endast en godhjärtad frälsare med en karlsbaderlängd, Kan lugna mitt sinne"</div>
+      <div class="award-ref">FK83-KP-53549/2026</div>
+    </div>
+    <div class="award-card">
+      <span class="award-emoji">🗺️</span>
+      <span class="award-title">Årets Geograf</span>
+      <div class="award-quote">"Det finns inget vetenskapligt stöd för ett korrekt svar"</div>
+      <div class="award-ref">FK83-KP-10526/2026 · F4 Kaffets ursprung</div>
+    </div>
+    <div class="award-card">
+      <span class="award-emoji">📣</span>
+      <span class="award-title">Årets Klagan</span>
+      <div class="award-quote">"jag tycker att behandlingsprocessen borde gå snabbare, det kändes en bit kafkaesque"</div>
+      <div class="award-ref">FK83-KP-63570/2026</div>
+    </div>
+    <div class="award-card">
+      <span class="award-emoji">✊</span>
+      <span class="award-title">Årets Motstånd</span>
+      <div class="award-quote">"Tvärtom, jag heter inte."</div>
+      <div class="award-ref">FK83-KP-10526/2026 · F3 Tvärtomdagen</div>
+    </div>
+    <div class="award-card">
+      <span class="award-emoji">🌍</span>
+      <span class="award-title">Internationellt Bidrag</span>
+      <div class="award-quote">"Pahan makuinen kakku ärsyttää yhtä paljon kuin aukeamaton takku."</div>
+      <div class="award-ref">FK83-KP-24607/2026 · Enda inlagan på finska</div>
+    </div>
+    <div class="award-card">
+      <span class="award-emoji">😤</span>
+      <span class="award-title">Årets Hot</span>
+      <div class="award-quote">"Rosor är röda violer är blå, får jag ej en kaka efter denna insatts kommer jag våldshandling att begå!"</div>
+      <div class="award-ref">FK83-KP-57213/2026</div>
+    </div>
+    <div class="award-card">
+      <span class="award-emoji">🧠</span>
+      <span class="award-title">Djupaste Insikt</span>
+      <div class="award-quote">"Jag har inte väntat — jag har längtat."</div>
+      <div class="award-ref">FK83-KP-36798/2026 · F1 Väntetid</div>
+    </div>
+  </div>
+
+  <!-- STAT RIBBON -->
+  <div class="stat-ribbon">
+    <div class="stat-cell">
+      <span class="big">16:58</span>
+      <span class="lbl">Längsta genomförande</span>
+      <span class="sub">FK83-KP-13878 · skrev en sjöslag till dikt</span>
+    </div>
+    <div class="stat-cell">
+      <span class="big">78 h</span>
+      <span class="lbl">Uppgiven väntetid (rekord)</span>
+      <span class="sub">FK83-KP-23840 · "otroligt kompetent personal"</span>
+    </div>
+    <div class="stat-cell">
+      <span class="big">8 ljusår</span>
+      <span class="lbl">Uppgiven väntetid (löpande)</span>
+      <span class="sub">FK83-KP-34822 · svarade "Kanske" på nöjd</span>
+    </div>
+  </div>
+
+  <!-- FIKA MONOPOL -->
+  <div class="fika-section">
+    <div class="fika-title">F6b — Det fjärde ordets fördelning (topp 10)</div>
+    <div class="fika-bars">
+      <div class="fika-row">
+        <span class="fika-word">Fika</span>
+        <div class="fika-bar-wrap"><div class="fika-bar gold" style="width:100%"><span class="fika-count dark">31 svar</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Gott</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:38%"><span class="fika-count">12</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Karneval</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:13%"><span class="fika-count">4</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Kaka</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:13%"><span class="fika-count">4</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Kärlek</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:10%"><span class="fika-count">3</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Svart</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:6%"><span class="fika-count">2</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Mums / Mumma</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:6%"><span class="fika-count">2</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Kafka</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:6%"><span class="fika-count">2</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Socker</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:6%"><span class="fika-count">2</span></div></div>
+      </div>
+      <div class="fika-row">
+        <span class="fika-word">Alla andra</span>
+        <div class="fika-bar-wrap"><div class="fika-bar" style="width:35%;background:#888"><span class="fika-count">~70 unika</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBSERVATIONS -->
+  <div class="obs-grid">
+    <div class="obs-card">
+      <div class="obs-icon">👥</div>
+      <div class="obs-heading">Dubbelinsändaren</div>
+      <div class="obs-body">
+        <em>"Mr Handsome"</em> lämnade in exakt samma svar två gånger (FK83-KP-14105 och FK83-KP-54229) med samma F1, F2 och F3 — men med två olika rim om kaka, vilket granskningskommittén tolkar som ett tecken på dedikation.
+      </div>
+    </div>
+    <div class="obs-card">
+      <div class="obs-icon">📋</div>
+      <div class="obs-heading">Det Återkommande Rimet</div>
+      <div class="obs-body">
+        Frasen <em>"Som jag älskar att få en liten kaka. En sån' man bara vill doppa och smaka."</em> dök upp i exakt samma form i minst <strong>fyra separata inlämningar</strong>. Ursprung okänt. Smittovägar utreds.
+      </div>
+    </div>
+    <div class="obs-card">
+      <div class="obs-icon">📈</div>
+      <div class="obs-heading">Upptrappningsstrategin (F7)</div>
+      <div class="obs-body">
+        Flera provtagare visade en tydlig eskalerande strategi i F7:
+        <div class="escalation">
+          <span class="esc-pill">Försök 1: A1</span>
+          <span class="esc-arrow">→</span>
+          <span class="esc-pill">Försök 2: A1, A4</span>
+          <span class="esc-arrow">→</span>
+          <span class="esc-pill">Försök 3: A1–A17 (alla)</span>
+        </div>
+        Strategin visade sig vara lika effektiv som övriga strategier, dvs. inte alls.
+      </div>
+    </div>
+    <div class="obs-card">
+      <div class="obs-icon">🇫🇮</div>
+      <div class="obs-heading">Det Internationella Inslaget</div>
+      <div class="obs-body">
+        En provtagare (FK83-KP-24607) valde att skriva sitt kakrim på <em>finska</em>: <em>"Pahan makuinen kakku ärsyttää yhtä paljon kuin aukeamaton takku."</em> Rimet underkändes på sedvanligt sätt, oberoende av språk.
+      </div>
+    </div>
+    <div class="obs-card">
+      <div class="obs-icon">😬</div>
+      <div class="obs-heading">Bästa Kundservice-Kommentar</div>
+      <div class="obs-body">
+        FK83-KP-36071 uppgav att bemötandet inledningsvis var <em>"förjävligt"</em> — men tillade att receptionisten sedan fick <em>"en ordentlig avhyvling"</em>, varefter situationen förbättrades. Ärendet betraktas som avslutat.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /highlights-inner -->
+</div><!-- /highlights-wrap -->
+
+<!-- ══════════════════════════════════════════
+     SEKTION I — TVÄRTOMDAGEN
+══════════════════════════════════════════ -->
 <div class="section" id="baklanges">
   <div class="section-header">
     <span class="section-num">Sektion I</span>
     <span class="section-title">Tvärtomdagsregistret</span>
   </div>
-  <p class="section-intro">F3 uppmanade provtagaren att skriva sitt namn baklänges. Resultaten visar på varierande grad av regelefterlevnad, kreativ tolkning och filosofiskt motstånd.</p>
+  <p class="section-intro"><strong>F3 löd:</strong> "Det är din första dag på ett nytt jobb som mellanchef på ett konsultbolag i statshusets källare. Du ska på maskerad ikväll och kommer till jobbet iklädd en ren mask och dina finaste kläder, som för övrigt också är rena. Väl på jobbet upptäcker du att de firar tvärtomdagen slaviskt. Vad berättar du att du heter när du presenterar dig för nya kollegor?"</p>
 
   <div class="featured">
-    <blockquote>Tvärtom, jag heter inte.</blockquote>
-    <cite>FK83-KP-10526/2026 · Visade prov på exceptionell systemkritik</cite>
+    <blockquote>"Tvärtom, jag heter inte."</blockquote>
+    <cite>FK83-KP-10526/2026 · Exceptionell systemkritik i fyra ord</cite>
   </div>
 
   <div class="names-grid">
-    <div class="name-card">
-      <div class="name-forward">Barack Obama</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">amabo kcarab</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Tova Jacobsson</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Nossbocaj avoT</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Jakob heter jag!</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Bokaj reteh Gaj!</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Kristina</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Anitsirk</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Therese</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Esereht</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Linnea</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">aennil</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Inger</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Rengi</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Jessica</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Acissej</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Julia</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Ailuj</div>
-    </div>
-    <div class="name-card">
-      <div class="name-forward">Ella (bakofram)</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Ella inte heter jag</div>
-    </div>
-    <div class="name-card name-special">
-      <div class="name-forward">Okänt</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Svamp</div>
-    </div>
-    <div class="name-card name-special">
-      <div class="name-forward">Okänt</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">1942</div>
-    </div>
-    <div class="name-card name-special">
-      <div class="name-forward">Okänt</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Död</div>
-    </div>
-    <div class="name-card name-special">
-      <div class="name-forward">Oklart</div>
-      <div class="name-arrow">↓</div>
-      <div class="name-backwards">Tält Tältare</div>
-    </div>
+    <div class="name-card"><div class="name-forward">Barack Obama</div><div class="name-arrow">↓</div><div class="name-backwards">amabo kcarab</div></div>
+    <div class="name-card"><div class="name-forward">Tova Jacobsson</div><div class="name-arrow">↓</div><div class="name-backwards">Nossbocaj avoT</div></div>
+    <div class="name-card"><div class="name-forward">Jakob heter jag!</div><div class="name-arrow">↓</div><div class="name-backwards">Bokaj reteh Gaj!</div></div>
+    <div class="name-card"><div class="name-forward">Kristina</div><div class="name-arrow">↓</div><div class="name-backwards">Anitsirk</div></div>
+    <div class="name-card"><div class="name-forward">Therese</div><div class="name-arrow">↓</div><div class="name-backwards">Esereht</div></div>
+    <div class="name-card"><div class="name-forward">Linnea</div><div class="name-arrow">↓</div><div class="name-backwards">aennil</div></div>
+    <div class="name-card"><div class="name-forward">Inger</div><div class="name-arrow">↓</div><div class="name-backwards">Rengi</div></div>
+    <div class="name-card"><div class="name-forward">Jessica</div><div class="name-arrow">↓</div><div class="name-backwards">Acissej</div></div>
+    <div class="name-card"><div class="name-forward">Julia</div><div class="name-arrow">↓</div><div class="name-backwards">Ailuj</div></div>
+    <div class="name-card"><div class="name-forward">Conrad</div><div class="name-arrow">↓</div><div class="name-backwards">Darnoc</div></div>
+    <div class="name-card"><div class="name-forward">Ella (bakofram)</div><div class="name-arrow">↓</div><div class="name-backwards">Ella inte heter jag</div></div>
+    <div class="name-card name-special"><div class="name-forward">Okänt</div><div class="name-arrow">↓</div><div class="name-backwards">Svamp</div></div>
+    <div class="name-card name-special"><div class="name-forward">Okänt</div><div class="name-arrow">↓</div><div class="name-backwards">1942</div></div>
+    <div class="name-card name-special"><div class="name-forward">Okänt</div><div class="name-arrow">↓</div><div class="name-backwards">Död</div></div>
+    <div class="name-card name-special"><div class="name-forward">Okänt</div><div class="name-arrow">↓</div><div class="name-backwards">Tält Tältare</div></div>
+    <div class="name-card name-special"><div class="name-forward">Okänt</div><div class="name-arrow">↓</div><div class="name-backwards">Kanelbulle</div></div>
   </div>
 
   <div class="card-grid">
-    <div class="card card-highlight">
-      <span class="card-tag">Regelbrott</span>
-      <div class="card-text">"Lukas. Tror ej på dumma saker som tvärtomdagen."</div>
-      <div class="card-ref">FK83-KP-29112/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Filosofisk reflektion</span>
-      <div class="card-text">"Jag heter inte Tilda"</div>
-      <div class="card-ref">FK83-KP-63506/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Medicinsk förklaring</span>
-      <div class="card-text">"De är medicinskt"</div>
-      <div class="card-ref">FK83-KP-57213/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Namnpresentation</span>
-      <div class="card-text">"Alfredinte Andersfar"</div>
-      <div class="card-ref">FK83-KP-97923/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Förnamn × Efternamn</span>
-      <div class="card-text">"Mörtsrujb Togliv"</div>
-      <div class="card-ref">FK83-KP-28514/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Intressant tolkning</span>
-      <div class="card-text">"Sutnop av Grekland, inte att förväxlas med min syster Kajsa blå slem."</div>
-      <div class="card-ref">FK83-KP-65156/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Högt självförtroende</span>
-      <div class="card-text">"Deras namn (jag har lärt mig alla i förväg)"</div>
-      <div class="card-ref">FK83-KP-28938/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Inte Lovisa</span>
-      <div class="card-text">"Inte Lovisa iallafall"</div>
-      <div class="card-ref">FK83-KP-86709/2026</div>
-    </div>
+    <div class="card card-highlight"><span class="card-tag">Regelbrott</span><div class="card-text">"Lukas. Tror ej på dumma saker som tvärtomdagen."</div><div class="card-ref">FK83-KP-29112/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Filosofisk reflektion</span><div class="card-text">"Jag heter inte Tilda"</div><div class="card-ref">FK83-KP-63506/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Medicinsk förklaring</span><div class="card-text">"De är medicinskt"</div><div class="card-ref">FK83-KP-57213/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Namnpresentation</span><div class="card-text">"Alfredinte Andersfar"</div><div class="card-ref">FK83-KP-97923/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Sutnop av Grekland</span><div class="card-text">"Sutnop av Grekland, inte att förväxlas med min syster Kajsa blå slem."</div><div class="card-ref">FK83-KP-65156/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Förhandsinformation</span><div class="card-text">"Deras namn (jag har lärt mig alla i förväg)"</div><div class="card-ref">FK83-KP-28938/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Inte Lovisa</span><div class="card-text">"Inte Lovisa iallafall"</div><div class="card-ref">FK83-KP-86709/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Avslöjande</span><div class="card-text">"Lotti, råkade vara så hehe"</div><div class="card-ref">FK83-KP-52658/2026</div></div>
   </div>
 </div>
 <hr class="section-sep">
 
-<!-- ═══════════════════════════════ SEKTION 2: RIM ═══════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     SEKTION II — RIM
+══════════════════════════════════════════ -->
 <div class="section" id="rim">
   <div class="section-header">
     <span class="section-num">Sektion II</span>
     <span class="section-title">Rimkammaren</span>
   </div>
-  <p class="section-intro">F5 bad provtagarna om ett rim om kakor. Nedan återges ett urval bidrag som granskningskommittén bedömer som lyriskt anmärkningsvärda, semantiskt djärva eller helt enkelt oförglömliga.</p>
+  <p class="section-intro"><strong>F5 löd:</strong> "Skriv ett kort och nyskapat rim om kakor. Provdeltagare bör även hälsa sin framtida läsare och examinator. Beakta försiktighet med att ta allt för mycket inspiration av följande exempel:" — Här är svaren.</p>
 
   <div class="featured">
     <blockquote>I väntans tider, kakor torna upp likt enhörningar i mitt inre,
@@ -569,149 +457,59 @@ Kan lugna mitt sinne</blockquote>
   </div>
 
   <div class="card-grid">
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Internationellt bidrag — Finska</span>
-      <div class="card-text">Pahan makuinen kakku ärsyttää yhtä paljon kuin aukeamaton takku.</div>
-      <div class="card-ref">FK83-KP-24607/2026</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Elaborerat skaldestycke · FK83-KP-28514/2026</span>
-      <div class="card-text">Kakor äter vi många på bakjour
+    <div class="card card-poem card-wide"><span class="card-tag">Internationellt bidrag — Finska 🇫🇮</span><div class="card-text">Pahan makuinen kakku ärsyttää yhtä paljon kuin aukeamaton takku.</div><div class="card-ref">FK83-KP-24607/2026</div></div>
+    <div class="card card-poem card-wide"><span class="card-tag">Elaborerat skaldestycke · FK83-KP-28514/2026</span><div class="card-text">Kakor äter vi många på bakjour
 Dock underviker vi dem på tour
 
 Disk ett sitter en sprätt på Linköping
 Han sköter Norrköping med bravur
-Vilken tur!</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Odört i fri vers · FK83-KP-14105/2026</span>
-      <div class="card-text">Wehej!
-Åh vad gott med en liten kaka!
-Men jag tycker inte om att baka!
-Tur att det finns ett tält i Lundagård
-Med kaffe och en fin kaka, helst hård!</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Episk berättelse · FK83-KP-65156/2026</span>
-      <div class="card-text">Hej läsare mitt namn är inte Jan utan Adam Caravan, med mitt långa tåg med eller utan barn far vi fram till Gamla stan, vi lovar kakor och saft till snälla barn, när vi är framme kliver de av efter de ses de inte mer den dan.</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Kort &amp; kärnfullt</span>
-      <div class="card-text">Jag vill ha FIKA NU ANNAR BLIR DET BUUUU</div>
-      <div class="card-ref">FK83-KP-67xxx/2026</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Existentiell längtan</span>
-      <div class="card-text">Jag vill hellre vara död,
-än gå utan kaffebröd</div>
-      <div class="card-ref">FK83-KP-28938/2026</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Hot om våldshandling</span>
-      <div class="card-text">Rosor är röda violer är blå, får jag ej en kaka efter denna insatts kommer jag våldshandling att begå!</div>
-      <div class="card-ref">FK83-KP-57213/2026</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Filosofisk logik</span>
-      <div class="card-text">En kaka från från längre bort gör ingen kortare.</div>
-      <div class="card-ref">FK83-KP-51793/2026</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Koncis</span>
-      <div class="card-text">Kaka söker kaka.</div>
-      <div class="card-ref">FK83-KP-51728/2026</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Metakaka</span>
-      <div class="card-text">Kaka min kaka, du förhindrar min långa veks slaka.</div>
-      <div class="card-ref">FK83-KP-92723/2026</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Kafkaesque</span>
-      <div class="card-text">Kafka böcker får mig vilja saxa. Kaka får mig alltid rapa</div>
-      <div class="card-ref">FK83-KP-53002/2026</div>
-    </div>
-
-    <div class="card card-poem">
-      <span class="card-tag">Glutenrealism</span>
-      <div class="card-text">Kakor har mycket gluten. När jag får kakor vill jag bara gå hem.</div>
-      <div class="card-ref">Anonymt bidrag</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Lovord om penna · FK83-KP-99038/2026</span>
-      <div class="card-text">En kaka med kaffe får mig att känna mig som skata med stacke</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Seriöst anbud · FK83-KP-96187/2026</span>
-      <div class="card-text">Kaka är gott att smaka. Extra så med rump att skaka</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Kakaaaa · FK83-KP-50400/2026</span>
-      <div class="card-text">Kakaaaa, kakaaaaa, låt oss fkn baaaka! Du där borta måste skägget rakaaaa!</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Lyrisk höjdpunkt med besked · FK83-KP-56116/2026</span>
-      <div class="card-text">Att lägga min kaka i det dopp
+Vilken tur!</div></div>
+    <div class="card card-poem card-wide"><span class="card-tag">Episk berättelse · FK83-KP-65156/2026</span><div class="card-text">Hej läsare mitt namn är inte Jan utan Adam Caravan, med mitt långa tåg med eller utan barn far vi fram till Gamla stan, vi lovar kakor och saft till snälla barn, när vi är framme kliver de av efter de ses de inte mer den dan.</div></div>
+    <div class="card card-poem card-wide"><span class="card-tag">Lyrisk höjdpunkt med besked · FK83-KP-56116/2026</span><div class="card-text">Att lägga min kaka i det dopp
 Ja, det är bättre än att doppa min snopp!
 Du som läser detta det vet säkert du,
 Att kakan, precis som dig, älskar jag ju ❤
 När jag äter min kaka blir jag så glad,
-Baka och smaka, gör jag varje dag</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Bred epik · FK83-KP-65xxx/2026</span>
-      <div class="card-text">Kaffe kaka, fika och bullar.
+Baka och smaka, gör jag varje dag</div></div>
+    <div class="card card-poem"><span class="card-tag">Kort &amp; kärnfullt</span><div class="card-text">Jag vill ha FIKA NU ANNAR BLIR DET BUUUU</div></div>
+    <div class="card card-poem"><span class="card-tag">Existentiell längtan</span><div class="card-text">Jag vill hellre vara död, än gå utan kaffebröd</div><div class="card-ref">FK83-KP-28938/2026</div></div>
+    <div class="card card-poem"><span class="card-tag">Hot om våldshandling</span><div class="card-text">Rosor är röda violer är blå, får jag ej en kaka efter denna insatts kommer jag våldshandling att begå!</div><div class="card-ref">FK83-KP-57213/2026</div></div>
+    <div class="card card-poem"><span class="card-tag">Filosofisk logik</span><div class="card-text">En kaka från från längre bort gör ingen kortare.</div><div class="card-ref">FK83-KP-51793/2026</div></div>
+    <div class="card card-poem"><span class="card-tag">Koncis</span><div class="card-text">Kaka söker kaka.</div><div class="card-ref">FK83-KP-51728/2026</div></div>
+    <div class="card card-poem"><span class="card-tag">Vädjan i rim</span><div class="card-text">Kaka min kaka, du förhindrar min långa veks slaka.</div><div class="card-ref">FK83-KP-92723/2026</div></div>
+    <div class="card card-poem"><span class="card-tag">Kafkarimmet</span><div class="card-text">Kafka böcker får mig vilja saxa. Kaka får mig alltid rapa</div><div class="card-ref">FK83-KP-53002/2026</div></div>
+    <div class="card card-poem"><span class="card-tag">Glutenrealism</span><div class="card-text">Kakor har mycket gluten. När jag får kakor vill jag bara gå hem.</div></div>
+    <div class="card card-poem"><span class="card-tag">Ofullbordat mästerverk</span><div class="card-text">En kaka är</div><div class="card-ref">FK83-KP-99227/2026</div></div>
+    <div class="card card-poem card-wide"><span class="card-tag">Bred epik</span><div class="card-text">Kaffe kaka, fika och bullar.
 Jag äter så mycket att jag ut från cafet rullar
 
 Jag vill ha socker och mjölk i mina kaffekopp
 Jag dricker så mycket så det ej finns något stopp.
 
 Så häll en till kopp och bjud mig på kaka
-Är du snäll så kanske du får smaka</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Slutrimmat mästerverk · FK83-KP-68xxx/2026</span>
-      <div class="card-text">Var hälsad vackra läsare
+Är du snäll så kanske du får smaka</div></div>
+    <div class="card card-poem card-wide"><span class="card-tag">Slutrimmat mästerverk</span><div class="card-text">Var hälsad vackra läsare
 Jag lovar att detta ej kommer bli gräsligare
 En dag på stan och en doft jag kände
 Hur härligt det än må va men då det tände
 Bageriets lampa
 Jag är ej en slampa
 Jag vill ha en kaka
-Åååååh jag tappar min haka</div>
-    </div>
-
-    <div class="card card-poem card-wide">
-      <span class="card-tag">Med dedikation · FK83-KP-97923/2026</span>
-      <div class="card-text">En kaka så god och nätt. I min mun känns du väldigt rätt. Framtida läsare och examinator. Lyd mitt råd, ät kakan, liten som stor.</div>
-    </div>
+Åååååh jag tappar min haka</div></div>
+    <div class="card card-poem card-wide"><span class="card-tag">Kakaaaa · FK83-KP-50400/2026</span><div class="card-text">Kakaaaa, kakaaaaa, låt oss fkn baaaka! Du där borta måste skägget rakaaaa!</div></div>
   </div>
 </div>
 <hr class="section-sep">
 
-<!-- ═══════════════════════════════ SEKTION 3: SYNPUNKTER ═══════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     SEKTION III — SYNPUNKTER
+══════════════════════════════════════════ -->
 <div class="section" id="synpunkter">
   <div class="section-header">
     <span class="section-num">Sektion III</span>
     <span class="section-title">Utvalda synpunkter</span>
   </div>
-  <p class="section-intro">F1 och F2 berörde väntetid respektive kundnöjdhet. Svaren nedan lyfts fram som antingen exceptionellt precisa, ovanligt poetiska, eller av oklar tolkning.</p>
+  <p class="section-intro"><strong>F1 löd:</strong> "Hur länge har du behövt vänta under ditt besök hos oss idag? Observera att tid i väntrummet inte räknas som väntetid utan som instuderingstid." <strong>F2 löd:</strong> "Är du nöjd med bemötandet du har fått från våra medarbetare? Vänligen beskriv din upplevelse av vårt kundbemötande."</p>
 
   <div class="featured">
     <blockquote>"Tid är en definitionsfråga. Den kan uppfattas som alla möjliga tid. Jag har inte väntat — jag har längtat."</blockquote>
@@ -719,220 +517,82 @@ Jag vill ha en kaka
   </div>
 
   <div class="card-grid">
-    <div class="card card-highlight">
-      <span class="card-tag">Kafkaesque observation · F2</span>
-      <div class="card-text">"jag tycker att behandlingsprocessen borde gå snabbare, det kändes en bit kafkaesque"</div>
-      <div class="card-ref">FK83-KP-63570/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Väntetid i rymdenheter · F1</span>
-      <div class="card-text">"8 ljusår"</div>
-      <div class="card-ref">FK83-KP-34822/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Besvikelse · F2</span>
-      <div class="card-text">"Nej + fick ingen kaka eller kaffe. Mycket besviken."</div>
-      <div class="card-ref">FK83-KP-65137/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Professionell respons · F2</span>
-      <div class="card-text">"Förjävligt, men sen fick receptionisten en ordentlig avhyvling. Så det var jag"</div>
-      <div class="card-ref">FK83-KP-36071/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Pennan · F2</span>
-      <div class="card-text">"Ja + otroligt trevligt att jag fick en väldigt lång penna att skriva med! Snabb hjälp! I like!"</div>
-      <div class="card-ref">FK83-KP-99038/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Skräddarsydd kritik · F2</span>
-      <div class="card-text">"Asså helt okej ändå, tycker han med röd slips behöver sänka volymen lite"</div>
-      <div class="card-ref">FK83-KP-96514/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Humor ej uppskattad · F2</span>
-      <div class="card-text">"Nja + skrattade inte åt mina skämt"</div>
-      <div class="card-ref">FK83-KP-57213/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Disk 1 vs Disk 2 · F2</span>
-      <div class="card-text">"Nja + grabben i disk två var trevligare än han i disk 1"</div>
-      <div class="card-ref">FK83-KP-28465/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Exakt väntetid · F1</span>
-      <div class="card-text">"3 minuter 36 sekunder"</div>
-      <div class="card-ref">FK83-KP-63012/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Exakt väntetid · F1</span>
-      <div class="card-text">"Inte tillräckligt länge, men under eller i närheten av 0 minuter."</div>
-      <div class="card-ref">FK83-KP-10526/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Okulär besiktning · F2</span>
-      <div class="card-text">"de har gjort en mycket utförlig okulär besiktning på både mig och min flickvän innan vi kom in"</div>
-      <div class="card-ref">FK83-KP-65156/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Hemlöshet · F3</span>
-      <div class="card-text">"Jag är hemlös"</div>
-      <div class="card-ref">FK83-KP-44895/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Kundnöjd av rätt anledning · F2</span>
-      <div class="card-text">"Ja + kommer nog få kaka"</div>
-      <div class="card-ref">FK83-KP-10506/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Kö-estetik · F1</span>
-      <div class="card-text">"17 minuter hallå eller"</div>
-      <div class="card-ref">FK83-KP-11741/2026</div>
-    </div>
+    <div class="card card-highlight"><span class="card-tag">Kafkaesque observation · F2</span><div class="card-text">"jag tycker att behandlingsprocessen borde gå snabbare, det kändes en bit kafkaesque"</div><div class="card-ref">FK83-KP-63570/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Väntetid i rymdenheter · F1</span><div class="card-text">"8 ljusår"</div><div class="card-ref">FK83-KP-34822/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Besvikelse · F2</span><div class="card-text">"Nej + fick ingen kaka eller kaffe. Mycket besviken."</div><div class="card-ref">FK83-KP-65137/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Professionell respons · F2</span><div class="card-text">"Förjävligt, men sen fick receptionisten en ordentlig avhyvling. Så det var jag"</div><div class="card-ref">FK83-KP-36071/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Pennan · F2</span><div class="card-text">"Ja + otroligt trevligt att jag fick en väldigt lång penna att skriva med! Snabb hjälp! I like!"</div><div class="card-ref">FK83-KP-99038/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Specifik kritik · F2</span><div class="card-text">"Asså helt okej ändå, tycker han med röd slips behöver sänka volymen lite"</div><div class="card-ref">FK83-KP-96514/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Humor ej uppskattad · F2</span><div class="card-text">"Nja + skrattade inte åt mina skämt"</div><div class="card-ref">FK83-KP-57213/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Disk 1 vs Disk 2 · F2</span><div class="card-text">"Nja + grabben i disk två var trevligare än han i disk 1"</div><div class="card-ref">FK83-KP-28465/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Exakt väntetid · F1</span><div class="card-text">"3 minuter 36 sekunder"</div><div class="card-ref">FK83-KP-63012/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Nolltid, precist · F1</span><div class="card-text">"Inte tillräckligt länge, men under eller i närheten av 0 minuter."</div><div class="card-ref">FK83-KP-10526/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Okulär besiktning · F2</span><div class="card-text">"de har gjort en mycket utförlig okulär besiktning på både mig och min flickvän innan vi kom in"</div><div class="card-ref">FK83-KP-65156/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Optimistisk · F2</span><div class="card-text">"Ja + kommer nog få kaka"</div><div class="card-ref">FK83-KP-10506/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Protest · F1</span><div class="card-text">"17 minuter hallå eller"</div><div class="card-ref">FK83-KP-11741/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Kundnöjd · F2</span><div class="card-text">"Ja, pojken log och såg allmänt glad ut."</div><div class="card-ref">FK83-KP-53549/2026</div></div>
   </div>
 </div>
 <hr class="section-sep">
 
-<!-- ═══════════════════════════════ SEKTION 4: KAFFETS URSPRUNG ═══════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     SEKTION IV — KAFFEURSPRUNG
+══════════════════════════════════════════ -->
 <div class="section" id="ursprung">
   <div class="section-header">
     <span class="section-num">Sektion IV</span>
     <span class="section-title">Kaffets ursprung — Okänt (A10)</span>
   </div>
-  <p class="section-intro">F4 bad provtagarna ange kaffets ursprung. Alternativ A10 innebar "Övrigt — ange land". Svaren nedan är av geografisk osäker natur.</p>
+  <p class="section-intro"><strong>F4 löd:</strong> "I vilket land påbörjades, den än idag bevarade, traditionen av kaffekonsumtion?" — Svarsalternativen var A1–A9 med förutbestämda länder, samt A10 "Övrigt — ange land". Nedan: ett urval av A10-svaren.</p>
 
   <div class="card-grid">
-    <div class="card card-highlight">
-      <span class="card-tag">Epistemologisk invändning</span>
-      <div class="card-text">"Det finns inget vetenskapligt stöd för ett korrekt svar"</div>
-      <div class="card-ref">FK83-KP-10526/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Sekretessbelagd</span>
-      <div class="card-text">"Det har inte du med att göra"</div>
-      <div class="card-ref">FK83-KP-34506/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Pass</span>
-      <div class="card-text">"Pass"</div>
-      <div class="card-ref">FK83-KP-34822/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Historisk geografi</span>
-      <div class="card-text">"Dåvarande Abyssinien"</div>
-      <div class="card-ref">FK83-KP-79875/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Mytologisk geografi</span>
-      <div class="card-text">"Atlantis"</div>
-      <div class="card-ref">FK83-KP-71310/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Litterärt land</span>
-      <div class="card-text">"Kafka-land"</div>
-      <div class="card-ref">FK83-KP-22177/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Juridik</span>
-      <div class="card-text">"Faecis"</div>
-      <div class="card-ref">FK83-KP-10168/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Sambandsbedömning</span>
-      <div class="card-text">"Tror Sovegas kom på de först så de borde vara typ Danmark eller kassakistan"</div>
-      <div class="card-ref">FK83-KP-65156/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Zoegnizien I</span>
-      <div class="card-text">"dåvarande zoegnizien"</div>
-      <div class="card-ref">FK83-KP-47949/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Zoegnizien II</span>
-      <div class="card-text">"nuvarande zoegnizien"</div>
-      <div class="card-ref">FK83-KP-24675/2026</div>
-    </div>
+    <div class="card card-highlight"><span class="card-tag">Epistemologisk invändning</span><div class="card-text">"Det finns inget vetenskapligt stöd för ett korrekt svar"</div><div class="card-ref">FK83-KP-10526/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Sekretessbelagd</span><div class="card-text">"Det har inte du med att göra"</div><div class="card-ref">FK83-KP-34506/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Pass</span><div class="card-text">"Pass"</div><div class="card-ref">FK83-KP-34822/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Historisk geografi</span><div class="card-text">"Dåvarande Abyssinien"</div><div class="card-ref">FK83-KP-79875/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Mytologisk geografi</span><div class="card-text">"Atlantis"</div><div class="card-ref">FK83-KP-71310/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Litterärt land</span><div class="card-text">"Kafka-land"</div><div class="card-ref">FK83-KP-22177/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Geopolitisk bedömning</span><div class="card-text">"Tror Sovegas kom på de först så de borde vara typ Danmark eller kassakistan"</div><div class="card-ref">FK83-KP-65156/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Zoegnizien I (dåvarande)</span><div class="card-text">"dåvarande zoegnizien"</div><div class="card-ref">FK83-KP-47949/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Zoegnizien II (nuvarande)</span><div class="card-text">"nuvarande zoegnizien"</div><div class="card-ref">FK83-KP-24675/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Lundagård</span><div class="card-text">"Lundagård"</div><div class="card-ref">FK83-KP-21797/2026</div></div>
   </div>
 </div>
 <hr class="section-sep">
 
-<!-- ═══════════════════════════════ SEKTION 5: FJÄRDE ORDET ═══════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     SEKTION V — FJÄRDE ORDET
+══════════════════════════════════════════ -->
 <div class="section" id="fjarde">
   <div class="section-header">
     <span class="section-num">Sektion V</span>
     <span class="section-title">Det fjärde ordets register</span>
   </div>
-  <p class="section-intro">F6b bad provtagaren att lägga till ett fjärde ord till tre givna K-ord. Vanligast svar: "Fika" (31 st), "Gott" (12 st). Nedan lyfts övriga bidrag som visar på bredare lexikal kreativitet.</p>
+  <p class="section-intro"><strong>F6 löd:</strong> "Välj tre (3) ord bland svarsalternativen nedan för att utförligt beskriva kaffe och kaka. Välj eller skriv sedan ett fjärde ord som passar ännu bättre in på orden kaffe och kaka än de tre orden du precis valt." — Vanligaste fjärde ord: "Fika" (31 svar). Nedan: de mer kreativa bidragen.</p>
 
   <div class="card-grid">
-    <div class="card card-wide card-highlight">
-      <span class="card-tag">Mer än ett ord</span>
-      <div class="card-text">"Fika te bulle glass"</div>
-      <div class="card-ref">FK83-KP-28514/2026</div>
-    </div>
-    <div class="card card-highlight">
-      <span class="card-tag">Otvetydig</span>
-      <div class="card-text">"Saft och bullar motherfuckaa!"</div>
-      <div class="card-ref">FK83-KP-65156/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Kryptogram</span>
-      <div class="card-text">"Unlhg juslf jakvd skmga"</div>
-      <div class="card-ref">FK83-KP-63570/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Adjektiv</span>
-      <div class="card-text">"Celestialt"</div>
-      <div class="card-ref">FK83-KP-65885/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Abstinens</span>
-      <div class="card-text">"Abstinens"</div>
-      <div class="card-ref">FK83-KP-63371/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Sörpel</span>
-      <div class="card-text">"Sörpel"</div>
-      <div class="card-ref">FK83-KP-10526/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Arbetslivet</span>
-      <div class="card-text">"Mellanchef"</div>
-      <div class="card-ref">FK83-KP-62239/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Sportlig</span>
-      <div class="card-text">"Granit Xhaka"</div>
-      <div class="card-ref">FK83-KP-51793/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Byråkratisk</span>
-      <div class="card-text">"Byråkrati"</div>
-      <div class="card-ref">FK83-KP-45813/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Smakupplevelse</span>
-      <div class="card-text">"Smakupplevelse"</div>
-      <div class="card-ref">FK83-KP-99227/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Hygge</span>
-      <div class="card-text">"Hygge"</div>
-      <div class="card-ref">FK83-KP-36798/2026</div>
-    </div>
-    <div class="card card-funny">
-      <span class="card-tag">Himmelrike</span>
-      <div class="card-text">"Himmelrike"</div>
-      <div class="card-ref">FK83-KP-83139/2026</div>
-    </div>
+    <div class="card card-wide card-highlight"><span class="card-tag">Mer än ett ord</span><div class="card-text">"Fika te bulle glass"</div><div class="card-ref">FK83-KP-28514/2026</div></div>
+    <div class="card card-highlight"><span class="card-tag">Otvetydig</span><div class="card-text">"Saft och bullar motherfuckaa!"</div><div class="card-ref">FK83-KP-65156/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Kryptogram</span><div class="card-text">"Unlhg juslf jakvd skmga"</div><div class="card-ref">FK83-KP-63570/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Celestialt</span><div class="card-text">"Celestialt"</div><div class="card-ref">FK83-KP-65885/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Abstinens</span><div class="card-text">"Abstinens"</div><div class="card-ref">FK83-KP-63371/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Sörpel</span><div class="card-text">"Sörpel"</div><div class="card-ref">FK83-KP-10526/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Arbetslivet</span><div class="card-text">"Mellanchef"</div><div class="card-ref">FK83-KP-62239/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Sportlig</span><div class="card-text">"Granit Xhaka"</div><div class="card-ref">FK83-KP-51793/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Byråkratisk</span><div class="card-text">"Byråkrati"</div><div class="card-ref">FK83-KP-45813/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Dansk hygge</span><div class="card-text">"Hygge"</div><div class="card-ref">FK83-KP-36798/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Himmelrike</span><div class="card-text">"Himmelrike"</div><div class="card-ref">FK83-KP-83139/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Nödvändighet</span><div class="card-text">"Nödvändighet"</div><div class="card-ref">FK83-KP-86709/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Smakupplevelse</span><div class="card-text">"Smakupplevelse"</div><div class="card-ref">FK83-KP-99227/2026</div></div>
+    <div class="card card-funny"><span class="card-tag">Kafkaesque</span><div class="card-text">"Kafka"</div><div class="card-ref">FK83-KP-13096/2026</div></div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════ ALLA SVAR ═══════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     ALLA SVAR
+══════════════════════════════════════════ -->
 <div class="all-btn-wrap" id="alla">
-  <p style="font-size:13px;color:#888;margin-bottom:16px;letter-spacing:1px;">
-    Visar urval ovan. Klicka nedan för att visa samtliga 157 inlämnade provsvar.
-  </p>
+  <p style="font-size:13px;color:#888;margin-bottom:16px;letter-spacing:1px;">Visar urval ovan. Klicka nedan för att visa samtliga 157 inlämnade provsvar.</p>
   <button class="btn-all" onclick="toggleAll(this)">☰ Visa alla svar</button>
 </div>
 
@@ -945,7 +605,7 @@ Jag vill ha en kaka
     <thead>
       <tr>
         <th style="min-width:130px">Ref</th>
-        <th style="min-width:60px">Tid</th>
+        <th style="min-width:50px">Tid</th>
         <th>F1 Väntetid</th>
         <th>F2 Nöjdhet</th>
         <th>F3 Tvärtomdagen</th>
@@ -960,8 +620,8 @@ Jag vill ha en kaka
 </div>
 
 <footer>
-  FK83 Intern Granskningsrapport &nbsp;·&nbsp; Karneval 2026 &nbsp;·&nbsp; Utredningsenheten, Tält 20 &nbsp;·&nbsp; Lundagård<br>
-  <span style="font-size:9px;opacity:0.5;margin-top:6px;display:block;">Alla svar är underkända. Ingen kaffe serverades.</span>
+  FK83 Intern Granskningsrapport &nbsp;·&nbsp; Karneval 2026 &nbsp;·&nbsp; Utredningsenheten, Tält 20, Lundagård<br>
+  <span style="font-size:9px;opacity:0.5;margin-top:6px;display:block;">Alla svar underkända. Ingen kaka serverades.</span>
 </footer>
 
 <script>
@@ -1049,7 +709,7 @@ const allData = [
   ["FK83-KP-50400","03:51","0","Nja","Nrj","A2","Kaka är raka och rakan är kakan","Kopp, Känslor, Karneval","Ja"],
   ["FK83-KP-85197","06:54","10 minuter","Ja - väldigt kul men fruktansvärt frustrerande","Mattias Fredrik max","A10 — Turkiet","För att jag en vacker dag ska få en maka, ska jag lära mig att baka den bästa kaka","Kontor, Kopp, Känslor","Energi"],
   ["FK83-KP-16022","03:50","0 minuter","Ja/Nja trevlig atmosfär men nummer 3 har varit lite smått konstig","Herbert","A6","Var hälsad, älskad kaka sån älskar jag att baka","Kompisar, Känslor, Karneval","Fika"],
-  ["FK83-KP-74105","07:53","Tre minuter","Ja, otroligt rak på sak och det uppskattas","Nossbocaj avoT","A7","Kakor är väldigt gott\nLifet är väldigt flott","Kompisar, Känslor, Karneval","Kärlek"],
+  ["FK83-KP-74105","07:53","Tre minuter","Ja, otroligt rak på sak och det uppskattas","Nossbocaj avoT","A7","Kakor är väldigt gott\nLifvet är väldigt flott","Kompisar, Känslor, Karneval","Kärlek"],
   ["FK83-KP-63123","06:03","20 minuter","Ja","Sundell Jessika","A9","Jag älskar en kaka och låter mig väl smaka.","Kompisar, Kopp, Karneval","Kaka"],
   ["FK83-KP-87440","09:39","30 minuter","Ja, en spännande upplevelse.","Ave","A9","Ge mig en kaka när jag snällt vill gapa","Kontor, Kopp, Karneval","Zoegas"],
   ["FK83-KP-22177","09:35","Noll sekunder","Ja, mycket kunniga, hjälpsamma och extremt flexibla medarbetare","Yberuf Stam","A10 — Kafka-land","Att en härlig kaka kunna få,\nfrån denna exceptionella bistro","Kontor, Kopp, Karneval","Sugen"],
@@ -1126,34 +786,44 @@ function toggleAll(btn) {
   const div = document.getElementById('all-answers-div');
   const isOpen = div.classList.toggle('open');
   btn.textContent = isOpen ? '✕ Dölj alla svar' : '☰ Visa alla svar';
-  if (isOpen && document.getElementById('all-tbody').childElementCount === 0) {
-    buildTable();
-  }
+  if (isOpen && document.getElementById('all-tbody').childElementCount === 0) buildTable();
 }
 
 function buildTable() {
   const tbody = document.getElementById('all-tbody');
-  allData.forEach((row, i) => {
+  allData.forEach(row => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td class="ref-cell">${row[0] || '—'}</td>
-      <td style="font-family:monospace;white-space:nowrap">${row[1] || '—'}</td>
+      <td class="ref-cell">${esc(row[0])}</td>
+      <td style="font-family:monospace;white-space:nowrap">${esc(row[1])}</td>
       <td>${esc(row[2])}</td>
       <td>${esc(row[3])}</td>
       <td>${esc(row[4])}</td>
       <td>${esc(row[5])}</td>
       <td class="poem">${esc(row[6])}</td>
       <td>${esc(row[7])}</td>
-      <td>${esc(row[8])}</td>
-    `;
+      <td>${esc(row[8])}</td>`;
     tbody.appendChild(tr);
   });
 }
 
 function esc(s) {
   if (!s) return '—';
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
+
+// Anonymize all FK83 reference numbers throughout the page
+(function() {
+  const map = {};
+  let counter = 1;
+  const selectors = '.card-ref, .award-ref, .featured cite';
+  document.querySelectorAll(selectors).forEach(el => {
+    el.innerHTML = el.innerHTML.replace(/FK83-KP-\d+\/2026/g, ref => {
+      if (!map[ref]) map[ref] = counter++;
+      return 'Anonymt svar nr ' + map[ref];
+    });
+  });
+})();
 </script>
 </body>
 </html>
